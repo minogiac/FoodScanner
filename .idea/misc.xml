@@ -6,6 +6,7 @@
       <list>
         <option value="$PROJECT_DIR$/pom.xml" />
         <option value="$PROJECT_DIR$/Entities/pom.xml" />
+        <option value="$PROJECT_DIR$/UsersHandler/pom.xml" />
       </list>
     </option>
   </component>
