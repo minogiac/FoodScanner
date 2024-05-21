@@ -1,10 +1,10 @@
-package org.example.foodscannerdaimportare;
+package org.example.entities;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class FoodScannerDaimportareApplicationTests {
+class EntitiesApplicationTests {
 
     @Test
     void contextLoads() {
