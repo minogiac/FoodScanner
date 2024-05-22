@@ -1,4 +1,4 @@
-package it.unisannio.ingsw24.foodscanner.usershandler.persistence;
+package it.unisannio.ingsw24.foodscanner.persistence;
 
 import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;

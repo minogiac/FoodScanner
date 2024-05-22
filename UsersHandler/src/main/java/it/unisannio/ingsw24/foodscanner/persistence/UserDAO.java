@@ -1,4 +1,4 @@
-package it.unisannio.ingsw24.foodscanner.usershandler.persistence;
+package it.unisannio.ingsw24.foodscanner.persistence;
 
 import it.unisannio.ingsw24.foodscanner.Entities.User;
 import java.util.List;
