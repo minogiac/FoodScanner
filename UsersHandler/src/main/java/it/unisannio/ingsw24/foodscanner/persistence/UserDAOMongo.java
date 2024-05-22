@@ -6,7 +6,6 @@ import com.mongodb.client.MongoCollection;
 import com.mongodb.client.MongoDatabase;
 import it.unisannio.ingsw24.foodscanner.Entities.User;
 import org.bson.Document;
-
 import java.util.ArrayList;
 import java.util.List;
 
