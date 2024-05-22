@@ -4,14 +4,8 @@
   <component name="MavenProjectsManager">
     <option name="originalFiles">
       <list>
-        <option value="$PROJECT_DIR$/pom.xml" />
         <option value="$PROJECT_DIR$/Entities/pom.xml" />
-        <option value="$PROJECT_DIR$/UsersHandler/pom.xml" />
-<<<<<<< HEAD
-        <option value="$PROJECT_DIR$/Rating/pom.xml" />
-=======
-        <option value="$PROJECT_DIR$/Login/pom.xml" />
->>>>>>> main
+        <option value="$PROJECT_DIR$/pom.xml" />
       </list>
     </option>
   </component>
