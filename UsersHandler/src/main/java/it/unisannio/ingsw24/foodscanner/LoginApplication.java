@@ -12,7 +12,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class LoginApplication extends ResourceConfig {
 
     //commento
-    //commento2
+    //commento main
     public static void main(String[] args) {
         SpringApplication.run(LoginApplication.class, args);
     }
