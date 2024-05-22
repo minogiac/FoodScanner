@@ -1,8 +1,8 @@
-package it.unisannio.ingsw24.foodscanner.persistence;
+package it.unisannio.ingsw24.foodscanner.Login.persistence;
 
 import it.unisannio.ingsw24.foodscanner.Entities.User;
 import java.util.List;
-/// ciaooo
+
 public interface UserDAO {
     String DATABASE_NAME = "foodscanner";
     String COLLECTION_USERS = "users";

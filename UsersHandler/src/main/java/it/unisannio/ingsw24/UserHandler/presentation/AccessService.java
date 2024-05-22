@@ -1,4 +1,4 @@
-package it.unisannio.ingsw24.foodscanner.presentation;
+package it.unisannio.ingsw24.UserHandler.presentation;
 
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.Path;
@@ -7,9 +7,9 @@ import jakarta.ws.rs.core.MediaType;
 
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
-@Path("/Login")
+@Path("/login")
 
-public class LoginService {
+public class AccessService {
 
 
 }
