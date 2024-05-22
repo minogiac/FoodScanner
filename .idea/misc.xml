@@ -7,7 +7,11 @@
         <option value="$PROJECT_DIR$/pom.xml" />
         <option value="$PROJECT_DIR$/Entities/pom.xml" />
         <option value="$PROJECT_DIR$/UsersHandler/pom.xml" />
+<<<<<<< HEAD
         <option value="$PROJECT_DIR$/Rating/pom.xml" />
+=======
+        <option value="$PROJECT_DIR$/Login/pom.xml" />
+>>>>>>> main
       </list>
     </option>
   </component>

@@ -11,7 +11,11 @@
     <modules>
         <module>Entities</module>
         <module>UsersHandler</module>
+<<<<<<< HEAD
         <module>Rating</module>
+=======
+        <module>Login</module>
+>>>>>>> main
     </modules>
     <dependencies>
     </dependencies>

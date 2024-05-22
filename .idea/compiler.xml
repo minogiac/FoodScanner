@@ -8,14 +8,22 @@
         <outputRelativeToContentRoot value="true" />
         <module name="UsersHandler" />
         <module name="Entities" />
+<<<<<<< HEAD
         <module name="Rating" />
+=======
+        <module name="Login" />
+>>>>>>> main
       </profile>
     </annotationProcessing>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
       <module name="Entities" options="" />
+<<<<<<< HEAD
       <module name="Rating" options="-parameters" />
+=======
+      <module name="Login" options="-parameters" />
+>>>>>>> main
       <module name="UsersHandler" options="-parameters" />
     </option>
   </component>
