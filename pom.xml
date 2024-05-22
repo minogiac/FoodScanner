@@ -11,6 +11,7 @@
     <modules>
         <module>Entities</module>
         <module>UsersHandler</module>
+        <module>Login</module>
     </modules>
     <dependencies>
     </dependencies>

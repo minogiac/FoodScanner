@@ -1,9 +1,10 @@
-package it.unisannio.ingsw24.foodscanner.persistence;
+package it.unisannio.ingsw24.foodscanner.Login.persistence;
 
 import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.MongoDatabase;
+import com.mongodb.client.model.Filters;
 import it.unisannio.ingsw24.foodscanner.Entities.User;
 import org.bson.Document;
 import java.util.ArrayList;
@@ -62,7 +63,7 @@ public class UserDAOMongo implements UserDAO {
 
     @Override
     public User getUserByUsername(String username) {
-        Document doc = collection.find(eq(ELEMENT_USERNAME, username)).first();
+        Document doc = collection.find(Filters.eq(ELEMENT_USERNAME, username)).first();
         if (doc != null) {
             return new User(
                     doc.getString(ELEMENT_NAME),
@@ -94,14 +95,14 @@ public class UserDAOMongo implements UserDAO {
                 .append(ELEMENT_SURNAME, user.getSurname())
                 .append(ELEMENT_USERNAME, user.getUsername())
                 .append(ELEMENT_PASSWORD, user.getPassword());
-        collection.replaceOne(eq(ELEMENT_USERNAME, user.getUsername()), updatedDoc);
+        collection.replaceOne(Filters.eq(ELEMENT_USERNAME, user.getUsername()), updatedDoc);
         return user;
     }
 
     @Override
     public boolean deleteUser(String username) {
         try {
-            collection.deleteOne(eq(ELEMENT_USERNAME, username));
+            collection.deleteOne(Filters.eq(ELEMENT_USERNAME, username));
             return true;
         } catch (Exception e) {
             e.printStackTrace();
