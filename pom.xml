@@ -11,6 +11,7 @@
     <modules>
         <module>Entities</module>
         <module>UsersHandler</module>
+        <module>Rating</module>
     </modules>
     <dependencies>
     </dependencies>
