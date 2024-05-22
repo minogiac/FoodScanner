@@ -1,6 +1,6 @@
 package it.unisannio.ingsw24.foodscanner.logic;
 
-import it.unisannio.ingsw24.foodscanner.User;
+import it.unisannio.ingsw24.foodscanner.Entities.User;
 
 import java.util.ArrayList;
 

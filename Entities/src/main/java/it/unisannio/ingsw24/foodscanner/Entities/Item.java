@@ -1,4 +1,4 @@
-package it.unisannio.ingsw24.foodscanner;
+package it.unisannio.ingsw24.foodscanner.Entities;
 
 public class Item {
 

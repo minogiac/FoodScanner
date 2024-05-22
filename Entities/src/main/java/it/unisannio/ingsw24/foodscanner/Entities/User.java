@@ -1,4 +1,4 @@
-package it.unisannio.ingsw24.foodscanner;
+package it.unisannio.ingsw24.foodscanner.Entities;
 
 public class User {
     private String name;
@@ -35,6 +35,10 @@ public class User {
 
     public void setSurname(String surname) {
         this.surname = surname;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
     }
 
     public void setPassword(String password) {
