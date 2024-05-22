@@ -11,6 +11,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class LoginApplication extends ResourceConfig {
 
+    //commento
+    //commento2
     public static void main(String[] args) {
         SpringApplication.run(LoginApplication.class, args);
     }
