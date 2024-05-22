@@ -6,7 +6,7 @@ public class User {
     private String username;
     private String password;
 
-    private User(String name, String surname, String username, String password) {
+    public User(String name, String surname, String username, String password) {
         this.name = name;
         this.surname = surname;
         this.username = username;
@@ -35,10 +35,6 @@ public class User {
 
     public void setSurname(String surname) {
         this.surname = surname;
-    }
-
-    public void setUsername(String username) {
-        this.username = username;
     }
 
     public void setPassword(String password) {
