@@ -3,7 +3,7 @@ package it.unisannio.ingsw24.foodscanner.Entities;
 public class Item { //questo commento l'ho fatto io
 
     String name;
-    int price; //questo è un altro
+    int price; //questo è un altro commento
 
     public Item(String name, int price) {
         this.name = name;
