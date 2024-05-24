@@ -1,9 +1,9 @@
 package it.unisannio.ingsw24.foodscanner.Entities;
 
-public class Item { //questo commento l'ho fatto io 
+public class Item { //questo commento l'ho fatto io
 
     String name;
-    int price;
+    int price; //questo è un altro
 
     public Item(String name, int price) {
         this.name = name;
