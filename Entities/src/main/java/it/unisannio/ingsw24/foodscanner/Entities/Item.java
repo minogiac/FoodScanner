@@ -7,7 +7,7 @@ public class Item { //questo commento l'ho fatto io
 
     public Item(String name, int price) {
         this.name = name;
-        this.price = price;
+        this.price = price; //vediamo ora se mi dai fastidio
     }
 
     public String getName() {
