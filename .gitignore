@@ -12,5 +12,8 @@ target/
 *.iml
 *.ipr
 
+##Mac
 .DS_Store
 
+##Visual Studio
+.vscode/*

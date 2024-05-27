@@ -4,7 +4,7 @@ import it.unisannio.ingsw24.foodscanner.Entities.User;
 
 import java.util.ArrayList;
 
-public interface AccessLogic {
+public interface LoginLogic {
     ArrayList<User> login(String name, String surname, String username, String password);
 
 
