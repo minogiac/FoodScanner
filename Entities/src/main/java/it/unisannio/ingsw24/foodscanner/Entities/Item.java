@@ -1,20 +1,20 @@
 package it.unisannio.ingsw24.foodscanner.Entities;
 
-public class Item { //questo commento l'ho fatto io
+public class Item {
 
     String name;
-    int price; //questo è un altro commento
+    float price;
 
-    public Item(String name, int price) {
+    public Item(String name, float price) {
         this.name = name;
-        this.price = price; //vediamo ora se mi dai fastidio
+        this.price = price;
     }
 
     public String getName() {
         return name;
     }
 
-    public int getPrice() {
+    public float getPrice() {
         return price;
     }
 
@@ -22,7 +22,7 @@ public class Item { //questo commento l'ho fatto io
         this.name = name;
     }
 
-    public void setPrice(int price) {
+    public void setPrice(float price) {
         this.price = price;
     }
 
