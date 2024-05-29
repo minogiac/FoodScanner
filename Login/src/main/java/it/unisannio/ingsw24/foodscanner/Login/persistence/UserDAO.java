@@ -4,7 +4,7 @@ import it.unisannio.ingsw24.foodscanner.Entities.User;
 import java.util.List;
 
 public interface UserDAO {
-    String DATABASE_NAME = "foodscanner";
+    String DATABASE_NAME = "Users";
     String COLLECTION_USERS = "users";
     String ELEMENT_NAME = "name";
     String ELEMENT_SURNAME = "surname";
