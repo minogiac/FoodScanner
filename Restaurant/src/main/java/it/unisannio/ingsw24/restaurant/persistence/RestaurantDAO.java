@@ -1,0 +1,24 @@
+package it.unisannio.ingsw24.restaurant.persistence;
+
+import java.lang.reflect.Array;
+import java.util.ArrayList;
+import java.util.List;
+
+import it.unisannio.ingsw24.foodscanner.Entities.Item;
+import it.unisannio.ingsw24.foodscanner.Entities.Restaurant;
+
+public interface RestaurantDAO {
+    String DATABASE_NAME = "Alfonsino";
+    String COLLECTION_USERS = "AlfonsinoRestaurants";
+    String ELEMENT_NAME = "name";
+    String ELEMENT_ID = "id";
+    String ELEMENT_POSITION = "position";
+    String ELEMENT_ITEMS ="items";
+
+    boolean dropDB();
+    boolean createDB();
+    ArrayList<Restaurant> getAllRestaurants();
+    boolean closeConnection();
+
+
+}

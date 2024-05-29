@@ -3,19 +3,21 @@ package it.unisannio.ingsw24.foodscanner.Entities;
 import java.util.ArrayList;
 import java.util.Objects;
 
-public abstract class Restaurant {
+public  class Restaurant {
     String name;
     String position;
     ArrayList<Item> items;
-    String id;
+    int id;
 
 
-    public Restaurant(String name, String position, ArrayList<Item> items,String id) {
+    public Restaurant(String name, String position, ArrayList<Item> items,int id) {
         this.name = name;
         this.position = position;
         this.items = items;
         this.id = id;
     }
+
+    public Restaurant(){ }
 
     public String getName() {
         return name;
@@ -37,11 +39,15 @@ public abstract class Restaurant {
         return items;
     }
 
-    public String getId() {
+    public void setItems(ArrayList<Item> items) {
+        this.items = items;
+    }
+
+    public int getId() {
         return id;
     }
 
-    public void setId(String id) {
+    public void setId(int id) {
         this.id = id;
     }
 
@@ -51,7 +57,7 @@ public abstract class Restaurant {
         if(restaurant == null||getClass() != restaurant.getClass())
             return false;
         Restaurant restaurant1 = (Restaurant)restaurant;
-        return this.id.equals(restaurant1.id);
+        return this.id==restaurant1.id;
     }
 
     public int hashCode(){
@@ -59,6 +65,7 @@ public abstract class Restaurant {
     }
 
     public String toString(){
-        return "Restaurant [name=" + name + ", position=" + position + ", id=" + id + "]";
+        return "Restaurant [name=" + name + ", position=" + position + ", id=" + id + "] \n" + this.items +'\n';
+
     }
 }

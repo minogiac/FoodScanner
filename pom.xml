@@ -13,6 +13,7 @@
         <module>UsersHandler</module>
         <module>Rating</module>
         <module>Login</module>
+        <module>Restaurant</module>
     </modules>
     <dependencies>
     </dependencies>

@@ -3,27 +3,33 @@ package it.unisannio.ingsw24.foodscanner.Entities;
 public class Item {
 
     String name;
-    float price;
+    double price;
 
-    public Item(String name, float price) {
+    public Item(String name, double price) {
         this.name = name;
         this.price = price;
     }
 
-    public String getName() {
+    public Item(){ }
+
+    public String getItemName() {
         return name;
     }
 
-    public float getPrice() {
+    public double getItemPrice() {
         return price;
     }
 
-    public void setName(String name) {
+    public void setItemName(String name) {
         this.name = name;
     }
 
-    public void setPrice(float price) {
+    public void setItemPrice(double price) {
         this.price = price;
+    }
+
+    public String toString(){
+        return this.name+ ' '+ this.price;
     }
 
 }

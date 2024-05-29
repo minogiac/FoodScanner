@@ -1,13 +1,13 @@
-package org.example.gateway;
+package it.unisannio.ingsw24.restaurant;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class GatewayApplication {
+public class RestaurantApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(GatewayApplication.class, args);
+        SpringApplication.run(RestaurantApplication.class, args);
     }
 
 }

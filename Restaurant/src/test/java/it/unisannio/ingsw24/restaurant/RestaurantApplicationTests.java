@@ -1,10 +1,10 @@
-package org.example.gateway;
+package it.unisannio.ingsw24.restaurant;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class GatewayApplicationTests {
+class RestaurantApplicationTests {
 
     @Test
     void contextLoads() {
