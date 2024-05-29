@@ -13,6 +13,8 @@ import org.bson.Document;
 import java.util.ArrayList;
 import java.util.List;
 
+import static com.mongodb.client.model.Filters.eq;
+
 public class RestaurantDAOMongo implements RestaurantDAO {
 
     private MongoClient mongoClient;
