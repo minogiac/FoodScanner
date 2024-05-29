@@ -17,9 +17,7 @@ public class User {
         return name;
     }
 
-    public String getSurname() {
-        return surname;
-    }
+    public String getSurname() { return surname; }
 
     public String getUsername() {
         return username;
@@ -43,5 +41,9 @@ public class User {
 
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    public String toString(){
+        return this.name+"\n"+this.surname+"\n"+this.username+"\n"+this.password+'\n';
     }
 }
