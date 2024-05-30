@@ -16,9 +16,12 @@ public interface RestaurantDAO {
     String ELEMENT_ITEMS ="items";
 
     boolean dropDB();
+
     boolean createDB();
+
     ArrayList<Restaurant> getAllRestaurants();
+
     boolean closeConnection();
 
-
+    ArrayList<Restaurant> searchRestaurantsByPosition(String position);
 }

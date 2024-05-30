@@ -20,11 +20,11 @@ public class RestaurantClientDAOMongo {
 
         System.out.println(listRistoranti);
 
-        // Prove stampa Ristoranti nel Db ma noffunziona
-        RestaurantLogic RistorantiLogic = new RestaurantLogicImpl(Ristoranti);
-        RistorantiLogic.searchRestaurantByPosition("Benevento");
+        // Prove per vedere filtro se funziona
+        ArrayList<Restaurant> ristorantiBN=Ristoranti.searchRestaurantsByPosition("Benevento");
+        System.out.println("Ristoranti di benevento");
+        System.out.println(ristorantiBN);
 
-        System.out.println(RistorantiLogic.searchRestaurantByPosition("Benevento"));
 
     }
 
