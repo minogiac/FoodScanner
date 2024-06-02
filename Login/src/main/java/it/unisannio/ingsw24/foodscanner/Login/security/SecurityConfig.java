@@ -17,7 +17,7 @@ import org.springframework.security.web.SecurityFilterChain;
 @EnableMethodSecurity(prePostEnabled = true, jsr250Enabled = true, proxyTargetClass = true)
 public class SecurityConfig {
 
-    private final MongoAuthUserDetailService userDetailsService;
+    private final MongoLoginInformation userDetailsService;
 
     @Autowired
     private MyBasicAuthenticationEntryPoint authenticationEntryPoint;
@@ -52,7 +52,7 @@ public class SecurityConfig {
     }
 
 
-    public SecurityConfig(MongoAuthUserDetailService userDetailsService) {
+    public SecurityConfig(MongoLoginInformation userDetailsService) {
 
         this.userDetailsService = userDetailsService;
     }
