@@ -24,7 +24,7 @@ import java.util.Set;
 import static com.mongodb.client.model.Filters.eq;
 
 @Service
-public class MongoLoginInformation implements UserDetailsService {
+public class MongoAuthUserDetailService implements UserDetailsService {
     private static String host = System.getenv("MONGO_ADDRESS");
     private static String port = System.getenv("MONGO_PORT");
     private static String URI;
@@ -41,9 +41,9 @@ public class MongoLoginInformation implements UserDetailsService {
     public static final String ELEMENT_ROLE = "roles";
 
 
-    public MongoLoginInformation() {
+    public MongoAuthUserDetailService() {
         if (host == null) {
-            host = "172.31.6.5";
+            host = "172.31.6.50";
         }
         if (port == null) {
             port = "27017";
