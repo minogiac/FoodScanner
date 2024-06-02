@@ -43,7 +43,7 @@ public class MongoAuthUserDetailService implements UserDetailsService {
 
     public MongoAuthUserDetailService() {
         if (host == null) {
-            host = "172.31.6.50";
+            host = "172.31.6.5";
         }
         if (port == null) {
             port = "27017";

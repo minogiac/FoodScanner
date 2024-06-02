@@ -17,7 +17,7 @@ import org.springframework.security.web.SecurityFilterChain;
 @EnableMethodSecurity(prePostEnabled = true, jsr250Enabled = true, proxyTargetClass = true)
 public class SecurityConfig {
 
-    private final MongoLoginInformation userDetailsService;
+    private final MongoAuthUserDetailService userDetailsService;
 
     @Autowired
     private MyBasicAuthenticationEntryPoint authenticationEntryPoint;
@@ -42,17 +42,17 @@ public class SecurityConfig {
         /*
          * Path matching based security
          * */
-        http.authorizeHttpRequests().requestMatchers("/hello.html").permitAll();
-        http.authorizeHttpRequests().requestMatchers("/rest/**").permitAll();
+        http.authorizeRequests().requestMatchers("/hello.html").permitAll();
+        http.authorizeRequests().requestMatchers("/rest/**").permitAll();
 //        http.authorizeHttpRequests().requestMatchers("/hello").permitAll();
-        http.authorizeHttpRequests().anyRequest().authenticated().and().httpBasic();
+        http.authorizeRequests().anyRequest().authenticated().and().httpBasic();
 
 
         return http.build();
     }
 
 
-    public SecurityConfig(MongoLoginInformation userDetailsService) {
+    public SecurityConfig(MongoAuthUserDetailService userDetailsService) {
 
         this.userDetailsService = userDetailsService;
     }
