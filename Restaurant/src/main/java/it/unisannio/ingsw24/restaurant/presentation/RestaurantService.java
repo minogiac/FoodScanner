@@ -27,4 +27,12 @@ public class RestaurantService {
         return Response.ok(restaurants).build();
     }
 
+    @GET
+    @Path("position/{position}")
+    public Response getRestaurantsByPosition(@PathParam("position") String position){
+        ArrayList <Restaurant> restaurant1=logic.searchRestaurantByPosition(position);
+        return Response.ok(restaurant1).build();
+    }
+
+
 }
