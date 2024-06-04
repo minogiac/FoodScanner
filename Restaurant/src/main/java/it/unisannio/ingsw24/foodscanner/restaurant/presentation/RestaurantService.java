@@ -1,6 +1,6 @@
 package it.unisannio.ingsw24.foodscanner.restaurant.presentation;
 
-import it.unisannio.ingsw24.foodscanner.
+import it.unisannio.ingsw24.foodscanner.Entities.Restaurant;
 import it.unisannio.ingsw24.foodscanner.restaurant.logic.RestaurantLogic;
 import it.unisannio.ingsw24.foodscanner.restaurant.logic.RestaurantLogicImpl;
 import jakarta.ws.rs.*;
