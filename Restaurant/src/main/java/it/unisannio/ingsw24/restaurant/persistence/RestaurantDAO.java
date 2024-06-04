@@ -14,6 +14,7 @@ public interface RestaurantDAO {
     String ELEMENT_ID = "id";
     String ELEMENT_POSITION = "position";
     String ELEMENT_ITEMS ="items";
+    String ELEMENT_DELIVERY = "delivery";
 
     boolean dropDB();
 

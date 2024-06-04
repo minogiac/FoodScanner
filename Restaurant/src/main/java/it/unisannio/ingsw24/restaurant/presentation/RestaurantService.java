@@ -30,9 +30,15 @@ public class RestaurantService {
     @GET
     @Path("position/{position}")
     public Response getRestaurantsByPosition(@PathParam("position") String position){
-        ArrayList <Restaurant> restaurant1=logic.searchRestaurantByPosition(position);
-        return Response.ok(restaurant1).build();
+        ArrayList <Restaurant> restaurants=logic.searchRestaurantByPosition(position);
+        return Response.ok(restaurants).build();
     }
 
+    @GET
+    @Path("position/{position}/item/{item}")
+    public Response getRestaurantsByItem(@PathParam("position") String position,@PathParam("item") String item){
+        ArrayList<Restaurant> restaurants= logic.searchRestaurantByItem(position, item);
+        return Response.ok(restaurants).build();
+    }
 
 }

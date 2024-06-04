@@ -39,15 +39,16 @@ public class RestaurantDAOMongo implements RestaurantDAO {
                 doc.getString(ELEMENT_NAME),
                 doc.getString(ELEMENT_POSITION),
                 itemList,
-                doc.getInteger(ELEMENT_ID));
-
+                doc.getInteger(ELEMENT_ID),
+                doc.getString(ELEMENT_DELIVERY));
     }
 
     private static Document restaurantToDocument(Restaurant restaurant){
         return new Document(ELEMENT_NAME,restaurant.getName())
                 .append(ELEMENT_POSITION,restaurant.getPosition())
                 .append(ELEMENT_ITEMS,restaurant.getItems())
-                .append(ELEMENT_ID,restaurant.getId());
+                .append(ELEMENT_ID,restaurant.getId())
+                .append(ELEMENT_DELIVERY,restaurant.getName());
     }
 
     public Long getNextId() {

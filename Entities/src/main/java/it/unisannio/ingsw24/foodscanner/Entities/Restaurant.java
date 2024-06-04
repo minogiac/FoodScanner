@@ -3,18 +3,20 @@ package it.unisannio.ingsw24.foodscanner.Entities;
 import java.util.ArrayList;
 import java.util.Objects;
 
-public  class Restaurant {
+public  class Restaurant implements Comparable<Restaurant> {
     String name;
     String position;
     ArrayList<Item> items;
     int id;
+    String delivery;
 
 
-    public Restaurant(String name, String position, ArrayList<Item> items,int id) {
+    public Restaurant(String name, String position, ArrayList<Item> items,int id,String delivery) {
         this.name = name;
         this.position = position;
         this.items = items;
         this.id = id;
+        this.delivery = delivery;
     }
 
     public Restaurant(){ }
@@ -25,6 +27,14 @@ public  class Restaurant {
 
     public void setName(String name) {
         this.name = name;
+    }
+
+    public String getDelivery() {
+        return delivery;
+    }
+
+    public void setDelivery(String delivery) {
+        this.delivery = delivery;
     }
 
     public String getPosition() {
@@ -65,7 +75,11 @@ public  class Restaurant {
     }
 
     public String toString(){
-        return "Restaurant [name=" + name + ", position=" + position + ", id=" + id + "] \n" + this.items +'\n';
+        return "Restaurant [name=" + name + ", position=" + position + ", id=" + id + ", delivery=" + delivery + "]\n" + this.items +'\n';
+    }
 
+    @Override
+    public int compareTo(Restaurant o) {
+        return this.hashCode() - o.hashCode();
     }
 }

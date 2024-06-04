@@ -7,6 +7,7 @@ import it.unisannio.ingsw24.restaurant.persistence.RestaurantDAO;
 import it.unisannio.ingsw24.restaurant.persistence.RestaurantDAOMongo;
 
 import java.util.ArrayList;
+import java.util.TreeMap;
 
 public class RestaurantClientDAOMongo {
 
@@ -20,12 +21,14 @@ public class RestaurantClientDAOMongo {
 
         System.out.println(listRistoranti);
 
+        RestaurantLogic logic = new RestaurantLogicImpl();
         // Prove per vedere filtro se funziona
         ArrayList<Restaurant> ristorantiBN=Ristoranti.searchRestaurantsByPosition("Benevento");
         System.out.println("Ristoranti di benevento");
         System.out.println(ristorantiBN);
-
-
+        System.out.println("Ristoranti che vendono Lasagna");
+        ArrayList<Restaurant> ristorantiLasagna=logic.searchRestaurantByItem("Firenze","focaccia zucchine");
+        System.out.println(ristorantiLasagna);
     }
 
 }
