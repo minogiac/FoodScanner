@@ -1,6 +1,8 @@
 package it.unisannio.ingsw24.foodscanner.restaurant.presentation;
 
 import it.unisannio.ingsw24.foodscanner.Entities.Restaurant;
+import it.unisannio.ingsw24.foodscanner.restaurant.logic.RestaurantLogic;
+import it.unisannio.ingsw24.foodscanner.restaurant.logic.RestaurantLogicImpl;
 import it.unisannio.ingsw24.foodscanner.restaurant.persistence.RestaurantDAO;
 import it.unisannio.ingsw24.foodscanner.restaurant.persistence.RestaurantDAOMongo;
 
