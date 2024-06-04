@@ -1,4 +1,4 @@
-package it.unisannio.ingsw24.restaurant;
+package it.unisannio.ingsw24.foodscanner.restaurant;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

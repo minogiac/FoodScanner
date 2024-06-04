@@ -1,10 +1,8 @@
-package it.unisannio.ingsw24.restaurant.presentation;
+package it.unisannio.ingsw24.foodscanner.restaurant.presentation;
 
 import it.unisannio.ingsw24.foodscanner.Entities.Restaurant;
-import it.unisannio.ingsw24.restaurant.logic.RestaurantLogic;
-import it.unisannio.ingsw24.restaurant.logic.RestaurantLogicImpl;
-import it.unisannio.ingsw24.restaurant.persistence.RestaurantDAO;
-import it.unisannio.ingsw24.restaurant.persistence.RestaurantDAOMongo;
+import it.unisannio.ingsw24.foodscanner.restaurant.persistence.RestaurantDAO;
+import it.unisannio.ingsw24.foodscanner.restaurant.persistence.RestaurantDAOMongo;
 
 import java.util.ArrayList;
 

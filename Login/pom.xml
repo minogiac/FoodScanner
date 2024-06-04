@@ -50,14 +50,20 @@
         </dependency>
 
         <dependency>
-            <groupId>it.unisannio.ingsw24</groupId>
-            <artifactId>Entities</artifactId>
-            <version>1.0-SNAPSHOT</version>
+            <groupId>org.mongodb</groupId>
+            <artifactId>mongodb-driver-sync</artifactId>
         </dependency>
 
         <dependency>
-            <groupId>org.mongodb</groupId>
-            <artifactId>mongodb-driver-sync</artifactId>
+            <groupId>it.unisannio.ingsw24</groupId>
+            <artifactId>Restaurant</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
+        </dependency>
+
+        <dependency>
+            <groupId>it.unisannio.ingsw24</groupId>
+            <artifactId>Entities</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
         </dependency>
     </dependencies>
 

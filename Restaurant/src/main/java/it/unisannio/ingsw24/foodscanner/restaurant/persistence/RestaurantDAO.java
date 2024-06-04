@@ -1,4 +1,4 @@
-package it.unisannio.ingsw24.restaurant.persistence;
+package it.unisannio.ingsw24.foodscanner.restaurant.persistence;
 
 import java.lang.reflect.Array;
 import java.util.ArrayList;

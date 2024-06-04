@@ -1,14 +1,12 @@
-package it.unisannio.ingsw24.restaurant.presentation;
+package it.unisannio.ingsw24.foodscanner.restaurant.presentation;
 
-import it.unisannio.ingsw24.foodscanner.Entities.*;
-import it.unisannio.ingsw24.restaurant.logic.RestaurantLogic;
-import it.unisannio.ingsw24.restaurant.logic.RestaurantLogicImpl;
+import it.unisannio.ingsw24.foodscanner.
+import it.unisannio.ingsw24.foodscanner.restaurant.logic.RestaurantLogic;
+import it.unisannio.ingsw24.foodscanner.restaurant.logic.RestaurantLogicImpl;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
-import jakarta.ws.rs.core.UriBuilder;
 
-import java.net.URI;
 import java.util.ArrayList;
 
 @Produces(MediaType.APPLICATION_JSON)
