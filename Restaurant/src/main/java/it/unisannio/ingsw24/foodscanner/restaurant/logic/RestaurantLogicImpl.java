@@ -1,14 +1,9 @@
 package it.unisannio.ingsw24.foodscanner.restaurant.logic;
 
 import it.unisannio.ingsw24.foodscanner.Entities.Restaurant;
-<<<<<<< HEAD:Restaurant/src/main/java/it/unisannio/ingsw24/restaurant/logic/RestaurantLogicImpl.java
 import it.unisannio.ingsw24.foodscanner.Entities.Item;
-import it.unisannio.ingsw24.restaurant.persistence.RestaurantDAO;
-import it.unisannio.ingsw24.restaurant.persistence.RestaurantDAOMongo;
-=======
 import it.unisannio.ingsw24.foodscanner.restaurant.persistence.RestaurantDAO;
 import it.unisannio.ingsw24.foodscanner.restaurant.persistence.RestaurantDAOMongo;
->>>>>>> main:Restaurant/src/main/java/it/unisannio/ingsw24/foodscanner/restaurant/logic/RestaurantLogicImpl.java
 
 import java.util.ArrayList;
 import java.util.TreeMap;
