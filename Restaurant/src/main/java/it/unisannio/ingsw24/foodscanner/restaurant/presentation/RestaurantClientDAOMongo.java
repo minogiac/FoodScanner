@@ -26,7 +26,7 @@ public class RestaurantClientDAOMongo {
         ArrayList<Restaurant> ristorantiBN=Ristoranti.searchRestaurantsByPosition("Benevento");
         System.out.println("Ristoranti di benevento");
         System.out.println(ristorantiBN);
-        System.out.println("Ristoranti che vendono Lasagna");
+        System.out.println("Ristoranti che vendono focaccia zucchine");
         ArrayList<Restaurant> ristorantiLasagna=logic.searchRestaurantByItem("Firenze","focaccia zucchine");
         System.out.println(ristorantiLasagna);
     }
