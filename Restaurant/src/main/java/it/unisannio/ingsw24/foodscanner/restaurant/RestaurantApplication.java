@@ -1,12 +1,10 @@
-package it.unisannio.ingsw24.restaurant;
+package it.unisannio.ingsw24.foodscanner.restaurant;
 
-import it.unisannio.ingsw24.restaurant.presentation.RestaurantService;
+import it.unisannio.ingsw24.foodscanner.restaurant.presentation.RestaurantService;
 import jakarta.ws.rs.ApplicationPath;
 import org.glassfish.jersey.server.ResourceConfig;
 import org.springframework.boot.SpringApplication;
-import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.boot.autoconfigure.mongo.MongoAutoConfiguration;
 
 @ApplicationPath("restaurants")
 @SpringBootApplication

@@ -26,7 +26,7 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 //        http.httpBasic(Customizer.withDefaults());
-        http.csrf().disable();
+        http.csrf(csrf -> csrf.disable());
         /*
          * No authentication needed
          * */
@@ -42,10 +42,11 @@ public class SecurityConfig {
         /*
          * Path matching based security
          * */
-        http.authorizeRequests().requestMatchers("/hello.html").permitAll();
-        http.authorizeRequests().requestMatchers("/rest/**").permitAll();
-//        http.authorizeHttpRequests().requestMatchers("/hello").permitAll();
-        http.authorizeRequests().anyRequest().authenticated().and().httpBasic();
+        http.authorizeRequests(authorize -> authorize
+                        .requestMatchers("/hello.html").permitAll()
+                        .requestMatchers("/rest/**").permitAll()
+                        .anyRequest().authenticated())
+                .httpBasic(httpBasic -> httpBasic.authenticationEntryPoint(authenticationEntryPoint));
 
 
         return http.build();
