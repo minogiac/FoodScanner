@@ -3,10 +3,12 @@ package it.unisannio.ingsw24.foodscanner.restaurant.presentation;
 import it.unisannio.ingsw24.foodscanner.Entities.Restaurant;
 import it.unisannio.ingsw24.foodscanner.restaurant.logic.RestaurantLogic;
 import it.unisannio.ingsw24.foodscanner.restaurant.logic.RestaurantLogicImpl;
+import it.unisannio.ingsw24.foodscanner.restaurant.logic.SortByTime;
 import it.unisannio.ingsw24.foodscanner.restaurant.persistence.RestaurantDAO;
 import it.unisannio.ingsw24.foodscanner.restaurant.persistence.RestaurantDAOMongo;
 
 import java.util.ArrayList;
+import java.util.Map;
 import java.util.TreeMap;
 
 public class RestaurantClientDAOMongo {
@@ -29,6 +31,12 @@ public class RestaurantClientDAOMongo {
         System.out.println("Ristoranti che vendono focaccia zucchine");
         ArrayList<Restaurant> ristorantiLasagna=logic.searchRestaurantByItem("Firenze","focaccia zucchine");
         System.out.println(ristorantiLasagna);
-    }
+        // Prova per vedere se ordina per tempo
 
+        System.out.println("Ristoranti non ordinati \n");
+        SortByTime sortTime = new SortByTime();
+        ArrayList <Restaurant> rests =sortTime.sort(ristorantiBN);
+        System.out.println("Ristoranti ordinati per tempo \n");
+        System.out.println(rests);
+    }
 }
