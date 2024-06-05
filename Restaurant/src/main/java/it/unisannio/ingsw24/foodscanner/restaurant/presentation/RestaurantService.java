@@ -11,7 +11,7 @@ import java.util.ArrayList;
 
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
-@Path("/")
+@Path("rs")
 public class RestaurantService {
     RestaurantLogic logic;
 

@@ -72,7 +72,7 @@ public class MongoAuthUserDetailService implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String userName) throws UsernameNotFoundException {
-        System.out.println("userName = " + userName);
+        System.out.println("userName = +++" + userName);
 
         Document userDoc = userCollection.find(eq(ELEMENT_USERNAME, userName)).first();
 
