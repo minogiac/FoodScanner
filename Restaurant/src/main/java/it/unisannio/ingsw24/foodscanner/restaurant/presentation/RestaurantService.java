@@ -14,7 +14,7 @@ import java.util.Map;
 
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
-@Path("rs")
+@Path("restaurants")
 public class RestaurantService {
     RestaurantLogic logic;
 
