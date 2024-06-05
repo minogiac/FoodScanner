@@ -6,6 +6,7 @@ import it.unisannio.ingsw24.foodscanner.restaurant.persistence.RestaurantDAO;
 import it.unisannio.ingsw24.foodscanner.restaurant.persistence.RestaurantDAOMongo;
 
 import java.util.ArrayList;
+import java.util.Map;
 import java.util.TreeMap;
 import java.util.Random;
 
@@ -56,13 +57,13 @@ public class RestaurantLogicImpl implements RestaurantLogic {
     }
 
     @Override
-    public TreeMap<Restaurant, Integer> sortRestaurantByTime() {
-        TreeMap<Restaurant, Integer> sortedRestaurants = new TreeMap<>();
+    public TreeMap<Restaurant, Integer> bindRestaurantTime(ArrayList<Restaurant> restaurants) {
+        TreeMap<Restaurant, Integer> map = new TreeMap<>();
         int min=4, max=24;
         Random random = new Random();
-        for (Restaurant restaurant : getAllRestaurants())
-            sortedRestaurants.put(restaurant, random.nextInt(((max - min)+1) + min)*5);
-        return sortedRestaurants;
+        for (Restaurant restaurant : restaurants)
+            map.put(restaurant, random.nextInt(((max - min)+1) + min)*5);
+        return map;
     }
 
 
