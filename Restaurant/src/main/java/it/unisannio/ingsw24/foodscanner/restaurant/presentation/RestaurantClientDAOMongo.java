@@ -35,8 +35,6 @@ public class RestaurantClientDAOMongo {
 
         System.out.println("Ristoranti non ordinati \n");
         SortByTime sortTime = new SortByTime();
-        ArrayList <Restaurant> rests =sortTime.sort(ristorantiBN);
         System.out.println("Ristoranti ordinati per tempo \n");
-        System.out.println(rests);
     }
 }

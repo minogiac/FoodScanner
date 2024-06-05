@@ -75,7 +75,7 @@ public  class Restaurant implements Comparable<Restaurant> {
     }
 
     public String toString(){
-        return "Restaurant [name=" + name + ", position=" + position + ", id=" + id + ", delivery=" + delivery + "]\n" + this.items +'\n';
+        return "Restaurant [name=" + name + ", position=" + position + ", id=" + id + ", delivery=" + delivery + "]  Items:" + this.items;
     }
 
     @Override
