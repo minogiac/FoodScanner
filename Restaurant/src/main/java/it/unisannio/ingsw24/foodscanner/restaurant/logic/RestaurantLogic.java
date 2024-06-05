@@ -18,5 +18,7 @@ public interface RestaurantLogic {
 
     ArrayList<Restaurant> orderByPrice(ArrayList<Restaurant> restaurants, String item);//da implementare ancora
 
-    TreeMap<Restaurant,Integer> bindRestaurantTime(ArrayList<Restaurant> restaurants);
+    Map<Restaurant,Integer> bindRestaurantTime(ArrayList<Restaurant> restaurants);
+
+    Map<Restaurant, Integer> sortRestaurantTime(Map<Restaurant, Integer> rests);
 }

@@ -13,11 +13,13 @@ import java.util.Random;
 public class RestaurantLogicImpl implements RestaurantLogic {
 
     RestaurantDAO restaurantDAO;
+    RestaurantSorter sorter;
+
 
     public RestaurantLogicImpl() {
         restaurantDAO = new RestaurantDAOMongo();
+        sorter = new SortByTime();
     }
-
 
     @Override
     public Restaurant getRestaurant(int id) {
@@ -57,14 +59,17 @@ public class RestaurantLogicImpl implements RestaurantLogic {
     }
 
     @Override
-    public TreeMap<Restaurant, Integer> bindRestaurantTime(ArrayList<Restaurant> restaurants) {
+    public Map<Restaurant, Integer> bindRestaurantTime(ArrayList<Restaurant> restaurants) {
         TreeMap<Restaurant, Integer> map = new TreeMap<>();
-        int min=4, max=24;
+        int min=4, max=18;
         Random random = new Random();
         for (Restaurant restaurant : restaurants)
-            map.put(restaurant, random.nextInt(((max - min)+1) + min)*5);
+            map.put(restaurant, (random.nextInt(max - min) + min)*5);
         return map;
     }
 
-
+    @Override
+    public Map<Restaurant, Integer> sortRestaurantTime(Map<Restaurant, Integer> rests) {
+        return sorter.sort(rests);
+    }
 }
