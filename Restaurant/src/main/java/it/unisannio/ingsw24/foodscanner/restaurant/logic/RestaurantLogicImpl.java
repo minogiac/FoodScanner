@@ -42,7 +42,7 @@ public class RestaurantLogicImpl implements RestaurantLogic {
         ArrayList<Restaurant> filteredRestaurants = new ArrayList<>();
         for (Restaurant restaurant : restaurants) {
             for (Item item1 : restaurant.getItems()) {
-                if(item1.getItemName().equals(item))
+                if(item1.getItemName().toLowerCase().contains(item.toLowerCase()))
                     filteredRestaurants.add(restaurant);
             }
             }
