@@ -17,3 +17,6 @@ target/
 
 ##Visual Studio
 .vscode/*
+
+*.class
+*.jar
