@@ -10,6 +10,7 @@ public interface UserDAO {
     String ELEMENT_SURNAME = "surname";
     String ELEMENT_USERNAME = "username";
     String ELEMENT_PASSWORD = "password";
+    
 
     boolean dropDB();
     boolean createDB();

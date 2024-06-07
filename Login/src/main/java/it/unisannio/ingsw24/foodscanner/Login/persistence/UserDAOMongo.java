@@ -53,6 +53,7 @@ public class UserDAOMongo implements UserDAO {
                     .append(ELEMENT_SURNAME, user.getSurname())
                     .append(ELEMENT_USERNAME, user.getUsername())
                     .append(ELEMENT_PASSWORD, user.getPassword());
+
             collection.insertOne(doc);
             return user.getUsername();
         } catch (Exception e) {
@@ -83,7 +84,8 @@ public class UserDAOMongo implements UserDAO {
                     doc.getString(ELEMENT_NAME),
                     doc.getString(ELEMENT_SURNAME),
                     doc.getString(ELEMENT_USERNAME),
-                    doc.getString(ELEMENT_PASSWORD)
+                    doc.getString(ELEMENT_PASSWORD),
+
             ));
         }
         return users;

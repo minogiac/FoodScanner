@@ -10,10 +10,10 @@
 
     <modules>
         <module>Entities</module>
-        <module>UsersHandler</module>
         <module>Rating</module>
         <module>Login</module>
         <module>Restaurant</module>
+        <module>Registration</module>
     </modules>
     <dependencies>
     </dependencies>

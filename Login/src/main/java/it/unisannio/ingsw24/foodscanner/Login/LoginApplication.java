@@ -1,6 +1,5 @@
 package it.unisannio.ingsw24.foodscanner.Login;
 
-import it.unisannio.ingsw24.foodscanner.restaurant.presentation.HelloService;
 import it.unisannio.ingsw24.foodscanner.restaurant.presentation.RestaurantService;
 import jakarta.ws.rs.ApplicationPath;
 import org.glassfish.jersey.server.ResourceConfig;
