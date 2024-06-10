@@ -1,7 +1,8 @@
 package it.unisannio.ingsw24.foodscanner.registration.presentation;
 
-import it.unisannio.ingsw24.foodscanner.registration.logic.RegistrationLogic;
-import it.unisannio.ingsw24.foodscanner.registration.logic.RegistrationLogicImpl;
+import it.unisannio.ingsw24.foodscanner.Entities.MyUser;
+import it.unisannio.ingsw24.foodscanner.Login.persistence.UserDAO;
+import it.unisannio.ingsw24.foodscanner.Login.persistence.UserDAOMongo;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
@@ -18,14 +19,14 @@ import java.net.URI;
 @Path("/registration")
 public class RegistrationService {
 
-    RegistrationLogic logic;
+    UserDAO logic;
 
     public RegistrationService() {
-        logic = new RegistrationLogicImpl();
+        logic = new UserDAOMongo();
     }
 
     @POST
-    public Response createUser(SecurityProperties.User user) {
+    public Response createUser(MyUser user) {
         String username = logic.createUser(user);
         if (username != null) {
             URI uri = UriBuilder.fromPath("/users/{id}").build(username);
@@ -34,5 +35,4 @@ public class RegistrationService {
             return Response.status(Response.Status.INTERNAL_SERVER_ERROR).build();
         }
     }
-
 }

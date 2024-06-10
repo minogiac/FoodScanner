@@ -17,6 +17,5 @@ public class LoginApplication extends ResourceConfig {
 
     public LoginApplication(){
         register(RestaurantService.class);
-        register(HelloService.class);
     }
 }

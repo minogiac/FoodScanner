@@ -9,11 +9,9 @@
         <version>0.1</version>
     </parent>
 
-<<<<<<< HEAD
-    <groupId>it.unisannio.ingsw24</groupId>
-=======
+
     <groupId>it.unisannio.ingsw24.foodscanner.restaurant</groupId>
->>>>>>> Giuseppe
+
     <artifactId>Restaurant</artifactId>
     <version>0.1</version>
     <name>Restaurant</name>

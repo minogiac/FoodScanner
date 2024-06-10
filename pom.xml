@@ -13,11 +13,8 @@
         <module>Rating</module>
         <module>Login</module>
         <module>Restaurant</module>
-<<<<<<< HEAD
         <module>Registration</module>
-=======
         <module>Gateway</module>
->>>>>>> Giuseppe
     </modules>
     <dependencies>
     </dependencies>

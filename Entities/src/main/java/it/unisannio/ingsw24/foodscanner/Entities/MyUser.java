@@ -2,14 +2,14 @@ package it.unisannio.ingsw24.foodscanner.Entities;
 
 import java.util.ArrayList;
 
-public class User {
+public class MyUser {
     private String name;
     private String surname;
     private String username;
     private String password;
     private ArrayList<String> roles;
 
-    public User(String name, String surname, String username, String password, ArrayList<String> roles) {
+    public MyUser(String name, String surname, String username, String password, ArrayList<String> roles) {
         this.name = name;
         this.surname = surname;
         this.username = username;
@@ -17,9 +17,7 @@ public class User {
         this.roles = roles;
     }
 
-    public String getName() {
-        return name;
-    }
+    public String getName() {return name; }
 
     public String getSurname() { return surname; }
 
@@ -50,7 +48,6 @@ public class User {
     public void setRoles(ArrayList<String> roles) {
         this.roles = roles;
     }
-
 
 
     public String toString(){
