@@ -13,6 +13,7 @@ import java.util.Map;
 public class GatewayLogicImpl implements GatewayLogic{
     private final String loginAddress;
     private final String registrationAddress;
+
     public GatewayLogicImpl() {
         String loginHost = System.getenv("LOGIN_HOST");
         String loginPort = System.getenv("LOGIN_PORT");
@@ -84,7 +85,6 @@ public class GatewayLogicImpl implements GatewayLogic{
             e.printStackTrace();
         }
         return null;
-
     }
 
     @Override
