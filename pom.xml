@@ -13,6 +13,7 @@
         <module>Rating</module>
         <module>Login</module>
         <module>Restaurant</module>
+        <module>Registration</module>
         <module>Gateway</module>
     </modules>
     <dependencies>

@@ -9,7 +9,9 @@
         <version>0.1</version>
     </parent>
 
+
     <groupId>it.unisannio.ingsw24.foodscanner.restaurant</groupId>
+
     <artifactId>Restaurant</artifactId>
     <version>0.1</version>
     <name>Restaurant</name>
