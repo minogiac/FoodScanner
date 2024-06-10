@@ -50,12 +50,8 @@ public class RestaurantLogicImpl implements RestaurantLogic {
         }
 
     @Override
-    public ArrayList<Restaurant> orderByPrice(ArrayList<Restaurant> restaurants,String item) {
-        ArrayList<Restaurant> orderedRestaurants = new ArrayList<>();
-        for (Restaurant restaurant : restaurants) {
-
-        }
-        return orderedRestaurants;
+    public Map<Restaurant, Integer> sortRestaurantsByPrice(Map<Restaurant, Integer> rests) {
+        return null;
     }
 
     @Override
@@ -69,7 +65,9 @@ public class RestaurantLogicImpl implements RestaurantLogic {
     }
 
     @Override
-    public Map<Restaurant, Integer> sortRestaurantTime(Map<Restaurant, Integer> rests) {
+    public Map<Restaurant, Integer> sortRestaurantsByTime(Map<Restaurant, Integer> rests) {
         return sorter.sort(rests);
     }
+
+
 }

@@ -14,7 +14,7 @@ import java.util.Map;
 
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
-@Path("restaurants")
+@Path("/restaurants")
 public class RestaurantService {
     RestaurantLogic logic;
 
@@ -26,6 +26,13 @@ public class RestaurantService {
     public Response getAllRestaurants(){
         Map<Restaurant,Integer> restaurants=logic.bindRestaurantTime(logic.getAllRestaurants());
         return Response.ok(restaurants).build();
+    }
+
+    @GET
+    @Path("{id}")
+    public Response getRestaurant(@PathParam("id") int id){
+        Restaurant restaurant=logic.getRestaurant(id);
+        return Response.ok(restaurant).build();
     }
 
     @GET
@@ -45,14 +52,29 @@ public class RestaurantService {
     @GET
     @Path("position/{position}/item/{item}/time")
     public Response getRestaurantsByItemAndTime(@PathParam("position") String position,@PathParam("item") String item){
-        Map<Restaurant,Integer> restaurants=logic.sortRestaurantTime(logic.bindRestaurantTime(logic.searchRestaurantByItem(position,item)));
+        Map<Restaurant,Integer> restaurants=logic.sortRestaurantsByTime(logic.bindRestaurantTime(logic.searchRestaurantByItem(position,item)));
         return Response.ok(restaurants).build();
     }
 
     @GET
     @Path("position/{position}/time")
     public Response getRestaurantsByPositionAndTime(@PathParam("position") String position){
-        Map<Restaurant,Integer> restaurants=logic.sortRestaurantTime(logic.bindRestaurantTime(logic.searchRestaurantByPosition(position)));
+        Map<Restaurant,Integer> restaurants=logic.sortRestaurantsByTime(logic.bindRestaurantTime(logic.searchRestaurantByPosition(position)));
         return Response.ok(restaurants).build();
     }
+
+    @GET
+    @Path("position/{position}/price")
+    public Response getRestaurantsByPositionAndPrice(@PathParam("position") String position){
+        Map<Restaurant,Integer> restaurants=logic.sortRestaurantsByPrice(logic.bindRestaurantTime(logic.searchRestaurantByPosition(position)));
+        return Response.ok(restaurants).build();
+    }
+
+    @GET
+    @Path("position/{position}/item/{item}/price")
+    public Response getRestaurantsByItemAndPrice(@PathParam("position") String position,@PathParam("item") String item){
+        Map<Restaurant,Integer> restaurants=logic.sortRestaurantsByPrice(logic.bindRestaurantTime(logic.searchRestaurantByItem(position,item)));
+        return Response.ok(restaurants).build();
+    }
+
 }
