@@ -4,15 +4,26 @@
 
 
     <parent>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.2.5</version>
-        <relativePath/> <!-- lookup parent from repository -->
+        <groupId>it.unisannio.ingsw24</groupId>
+        <artifactId>FoodScanner</artifactId>
+        <version>0.1</version>
     </parent>
 
-    <groupId>it.unisannio.ingsw24</groupId>
+    <groupId>it.unisannio.ingsw24.foodscanner.Entities</groupId>
     <artifactId>Entities</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>0.1</version>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-dependencies</artifactId>
+                <version>3.3.0</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
 
 
     <dependencies>
@@ -34,6 +45,7 @@
             <version>7.10.2</version>
             <scope>test</scope>
         </dependency>
+
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-test</artifactId>

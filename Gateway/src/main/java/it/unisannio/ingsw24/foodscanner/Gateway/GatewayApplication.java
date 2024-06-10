@@ -1,0 +1,22 @@
+package it.unisannio.ingsw24.foodscanner.Gateway;
+
+import it.unisannio.ingsw24.foodscanner.Gateway.presentation.GatewayService;
+import jakarta.ws.rs.ApplicationPath;
+import org.glassfish.jersey.server.ResourceConfig;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+
+@ApplicationPath("gateway")
+//@SpringBootApplication(exclude = {MongoAutoConfiguration.class})
+@SpringBootApplication
+public class GatewayApplication extends ResourceConfig {
+
+    public static void main(String[] args) {
+        SpringApplication.run(GatewayApplication.class, args);
+    }
+
+    public GatewayApplication(){
+        register(GatewayService.class);
+    }
+}

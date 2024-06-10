@@ -1,6 +1,8 @@
 package it.unisannio.ingsw24.foodscanner.Login.persistence;
 
-import it.unisannio.ingsw24.foodscanner.Entities.User;
+import it.unisannio.ingsw24.foodscanner.Entities.MyUser;
+import org.springframework.boot.autoconfigure.security.SecurityProperties;
+
 import java.util.List;
 
 public interface UserDAO {
@@ -10,13 +12,15 @@ public interface UserDAO {
     String ELEMENT_SURNAME = "surname";
     String ELEMENT_USERNAME = "username";
     String ELEMENT_PASSWORD = "password";
+    String ELEMENT_ROLES = "roles";
+    
 
     boolean dropDB();
     boolean createDB();
-    String createUser(User user);
-    User getUserByUsername(String username);
-    List<User> getAllUsers();
-    User updateUser(User user);
+    String createUser(MyUser user);
+    MyUser getUserByUsername(String username);
+    List<MyUser> getAllUsers();
+    MyUser updateUser(MyUser user);
     boolean deleteUser(String username);
     boolean closeConnection();
 }

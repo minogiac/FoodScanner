@@ -1,12 +1,15 @@
 package it.unisannio.ingsw24.foodscanner.Login.persistence;
 
+import com.mongodb.MongoWriteException;
 import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.MongoDatabase;
 import com.mongodb.client.model.Filters;
-import it.unisannio.ingsw24.foodscanner.Entities.User;
+import it.unisannio.ingsw24.foodscanner.Entities.MyUser;
 import org.bson.Document;
+import org.springframework.security.core.userdetails.User;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -23,6 +26,34 @@ public class UserDAOMongo implements UserDAO {
         database = mongoClient.getDatabase(DATABASE_NAME);
         collection = database.getCollection(COLLECTION_USERS);
     }
+
+    private static MyUser userFromDocument(Document doc) {
+        ArrayList<String> roleList = new ArrayList<>();
+        List<Document> roleDocs = (List<Document>) doc.get(ELEMENT_ROLES);
+        if (roleDocs != null) {
+            for (Document roleDoc : roleDocs) {
+                String role = roleDoc.getString("roles");
+                roleList.add(role);
+            }
+        }
+        return new MyUser(
+                doc.getString(ELEMENT_NAME),
+                doc.getString(ELEMENT_SURNAME),
+                doc.getString(ELEMENT_USERNAME),
+                doc.getString(ELEMENT_PASSWORD),
+                roleList);
+    }
+
+    private static Document userToDocument(MyUser user){
+        return new Document("_id", user.getUsername())
+                .append(ELEMENT_NAME,user.getName())
+                .append(ELEMENT_SURNAME,user.getSurname())
+                .append(ELEMENT_USERNAME,user.getUsername())
+                .append(ELEMENT_PASSWORD,user.getPassword())
+                .append(ELEMENT_ROLES,user.getRoles());
+    }
+
+
 
     @Override
     public boolean dropDB() {
@@ -47,54 +78,58 @@ public class UserDAOMongo implements UserDAO {
     }
 
     @Override
-    public String createUser(User user) { //sto scrivendo qua
+    public String createUser(MyUser user) {
         try {
-            Document doc = new Document(ELEMENT_NAME, user.getName())
-                    .append(ELEMENT_SURNAME, user.getSurname())
-                    .append(ELEMENT_USERNAME, user.getUsername())
-                    .append(ELEMENT_PASSWORD, user.getPassword());
-            collection.insertOne(doc);
+            Document userDocument = userToDocument(user);
+            this.collection.insertOne(userDocument);
             return user.getUsername();
-        } catch (Exception e) {
+        } catch (MongoWriteException e) {
             e.printStackTrace();
-            return null;
         }
+        return null;
     }
 
     @Override
-    public User getUserByUsername(String username) {
+    public MyUser getUserByUsername(String username) {
         Document doc = collection.find(Filters.eq(ELEMENT_USERNAME, username)).first();
         if (doc != null) {
-            return new User(
+            List<String> rolesList = (List<String>) doc.get(ELEMENT_ROLES);
+            ArrayList<String> roles = new ArrayList<>(rolesList);
+            return new MyUser(
                     doc.getString(ELEMENT_NAME),
                     doc.getString(ELEMENT_SURNAME),
                     doc.getString(ELEMENT_USERNAME),
-                    doc.getString(ELEMENT_PASSWORD)
+                    doc.getString(ELEMENT_PASSWORD),
+                    roles
             );
         }
         return null;
     }
 
     @Override
-    public List<User> getAllUsers() {
-        List<User> users = new ArrayList<>();
+    public List<MyUser> getAllUsers() {
+        List<MyUser> users = new ArrayList<>();
         for (Document doc : collection.find()) {
-            users.add(new User(
+            List<String> rolesList = (List<String>) doc.get(ELEMENT_ROLES);
+            ArrayList<String> roles = new ArrayList<>(rolesList);
+            users.add(new MyUser(
                     doc.getString(ELEMENT_NAME),
                     doc.getString(ELEMENT_SURNAME),
                     doc.getString(ELEMENT_USERNAME),
-                    doc.getString(ELEMENT_PASSWORD)
+                    doc.getString(ELEMENT_PASSWORD),
+                    roles
             ));
         }
         return users;
     }
 
     @Override
-    public User updateUser(User user) {
+    public MyUser updateUser(MyUser user) {
         Document updatedDoc = new Document(ELEMENT_NAME, user.getName())
                 .append(ELEMENT_SURNAME, user.getSurname())
                 .append(ELEMENT_USERNAME, user.getUsername())
-                .append(ELEMENT_PASSWORD, user.getPassword());
+                .append(ELEMENT_PASSWORD, user.getPassword())
+                .append(ELEMENT_ROLES, user.getRoles());
         collection.replaceOne(Filters.eq(ELEMENT_USERNAME, user.getUsername()), updatedDoc);
         return user;
     }
