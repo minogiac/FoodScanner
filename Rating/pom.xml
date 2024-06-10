@@ -41,12 +41,19 @@
 			<artifactId>spring-boot-starter-test</artifactId>
 			<scope>test</scope>
 		</dependency>
+
+		<dependency>
+			<groupId>org.mongodb</groupId>
+			<artifactId>mongodb-driver-sync</artifactId>
+		</dependency>
+
         <dependency>
             <groupId>it.unisannio.ingsw24.foodscanner.Entities</groupId>
             <artifactId>Entities</artifactId>
             <version>0.1</version>
             <scope>compile</scope>
         </dependency>
+
     </dependencies>
 
 	<build>
