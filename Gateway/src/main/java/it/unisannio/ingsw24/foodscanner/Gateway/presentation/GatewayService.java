@@ -2,8 +2,8 @@ package it.unisannio.ingsw24.foodscanner.Gateway.presentation;
 
 
 import it.unisannio.ingsw24.foodscanner.Entities.Restaurant;
-import it.unisannio.ingsw24.foodscanner.restaurant.logic.RestaurantLogic;
-import it.unisannio.ingsw24.foodscanner.restaurant.logic.RestaurantLogicImpl;
+import it.unisannio.ingsw24.foodscanner.Gateway.logic.GatewayLogic;
+import it.unisannio.ingsw24.foodscanner.Gateway.logic.GatewayLogicImpl;
 import jakarta.annotation.security.RolesAllowed;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
@@ -18,41 +18,64 @@ import java.util.Map;
 @Path("restaurants")
 
     public class GatewayService {
-    RestaurantLogic logic;
+    GatewayLogic logic;
     public GatewayService() {
-        logic = new RestaurantLogicImpl();
+        logic = new GatewayLogicImpl();
     }
+
+    @GET
+    @Path("{id}")
+    public Response getRestaurant(@PathParam("id") int id) {
+        Restaurant restaurant = logic.getRestaurant(id);
+        return Response.ok(restaurant).build();
+    }
+
     @GET
     public Response getAllRestaurants() {
-        Map<Restaurant, Integer> restaurants = logic.bindRestaurantTime(logic.getAllRestaurants());
+        Map<Restaurant, Integer> restaurants = logic.getAllRestaurants();
         return Response.ok(restaurants).build();
     }
 
     @GET
     @Path("position/{position}")
     public Response getRestaurantsByPosition(@PathParam("position") String position){
-        Map<Restaurant,Integer> restaurants=logic.bindRestaurantTime(logic.searchRestaurantByPosition(position));
+        Map<Restaurant,Integer> restaurants=logic.getRestaurantsByPosition(position);
         return Response.ok(restaurants).build();
     }
 
     @GET
     @Path("position/{position}/item/{item}")
     public Response getRestaurantsByItem(@PathParam("position") String position,@PathParam("item") String item){
-        Map<Restaurant,Integer> restaurants=logic.bindRestaurantTime(logic.searchRestaurantByItem(position,item));
+        Map<Restaurant,Integer> restaurants=logic.getRestaurantsByItem(position,item);
         return Response.ok(restaurants).build();
     }
 
     @GET
     @Path("position/{position}/item/{item}/time")
     public Response getRestaurantsByItemAndTime(@PathParam("position") String position,@PathParam("item") String item){
-        Map<Restaurant,Integer> restaurants=logic.sortRestaurantTime(logic.bindRestaurantTime(logic.searchRestaurantByItem(position,item)));
+        Map<Restaurant,Integer> restaurants=logic.getRestaurantsByItemAndTime(position,item);
         return Response.ok(restaurants).build();
     }
 
     @GET
     @Path("position/{position}/time")
     public Response getRestaurantsByPositionAndTime(@PathParam("position") String position){
-        Map<Restaurant,Integer> restaurants=logic.sortRestaurantTime(logic.bindRestaurantTime(logic.searchRestaurantByPosition(position)));
+        Map<Restaurant,Integer> restaurants=logic.getRestaurantsByPositionAndTime(position);
         return Response.ok(restaurants).build();
     }
+
+    @GET
+    @Path("position/{position}/item/{item}/price")
+    public Response getRestaurantsByItemAndPrice(@PathParam("position") String position,@PathParam("item") String item){
+        Map<Restaurant,Integer> restaurants=logic.getRestaurantsByItemAndPrice(position,item);
+        return Response.ok(restaurants).build();
+    }
+
+    @GET
+    @Path("position/{position}/price")
+    public Response getRestaurantsByPositionAndPrice(@PathParam("position") String position){
+        Map<Restaurant,Integer> restaurants=logic.getRestaurantsByPositionAndPrice(position);
+        return Response.ok(restaurants).build();
+    }
+
 }
