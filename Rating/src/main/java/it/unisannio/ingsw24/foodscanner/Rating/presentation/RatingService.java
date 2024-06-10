@@ -24,14 +24,12 @@ public class RatingService {
     }
 
     @GET
-    @QueryParam("{id}/{delivery}")
     public Response getRating(@QueryParam("id") int id, @QueryParam("delivery") String delivery){
-        double rating=logic.getRating(id,delivery);
+        Rating rating=logic.getRating(id,delivery);
         return Response.ok(rating).build();
     }
 
     @PUT
-    @QueryParam("{id}/{delivery}/{rating}")
     public Response updateRating(@QueryParam("id") int id, @QueryParam("delivery") String delivery, @QueryParam("rating") double rating){
         logic.updateRating(id,delivery,rating);
         return Response.ok().build();

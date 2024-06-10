@@ -39,8 +39,8 @@ public class RatingDAOMongo implements RatingDAO{
     private static Document ratingToDocument(Rating rating){
         return new Document("_id", rating.getId())
                 .append(ELEMENT_ID,rating.getId())
-                .append(ELEMENT_RATING,rating.getRating())
                 .append(ELEMENT_DELIVERY,rating.getDelivery())
+                .append(ELEMENT_RATING,rating.getRating())
                 .append(ELEMENT_COUNTER_RATING,rating.getCounterRating());
     }
 

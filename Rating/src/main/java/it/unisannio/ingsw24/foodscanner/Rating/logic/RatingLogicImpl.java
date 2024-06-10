@@ -1,20 +1,22 @@
 package it.unisannio.ingsw24.foodscanner.Rating.logic;
 
+import it.unisannio.ingsw24.foodscanner.Entities.Rating;
 import it.unisannio.ingsw24.foodscanner.Rating.persistence.RatingDAO;
+import it.unisannio.ingsw24.foodscanner.Rating.persistence.RatingDAOMongo;
 
 public class RatingLogicImpl implements RatingLogic{
     RatingDAO ratingDAO;
     public RatingLogicImpl() {
-    ratingDAO = new ratingDAOMongo();
+    ratingDAO = new RatingDAOMongo();
     }
 
     @Override
-    public double getRating(int id, String delivery) {
+    public Rating getRating(int id, String delivery) {
         return ratingDAO.getRating(id, delivery);
     }
 
     @Override
-    public void updateRating(Rating r,double rating) {
-        ratingDAO.updateRating(r, rating);
+    public String updateRating(int id,String delivery, double rating) {
+        return ratingDAO.updateRating(id,delivery, rating);
     }
 }

@@ -1,7 +1,9 @@
 package it.unisannio.ingsw24.foodscanner.Rating.logic;
 
 
+import it.unisannio.ingsw24.foodscanner.Entities.Rating;
+
 public interface RatingLogic {
-    double getRating(int id, String delivery);
-    void updateRating(int id,String delivery, double rating);
+    Rating getRating(int id, String delivery);
+    String updateRating(int id,String delivery, double rating);
 }

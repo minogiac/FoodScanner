@@ -46,4 +46,13 @@ public class Rating {
     public void setCounterRating(int counterRating) {
         this.counterRating = counterRating;
     }
+
+    public String toString() {
+        return "Rating{" +
+                "delivery='" + delivery + '\'' +
+                ", id=" + id +
+                ", rating=" + String.format("%.1f",rating) +
+                ", counterRating=" + counterRating +
+                '}';
+    }
 }
