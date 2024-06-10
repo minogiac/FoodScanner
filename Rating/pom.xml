@@ -9,11 +9,8 @@
 		<version>0.1</version>
 	</parent>
 
-<<<<<<< HEAD
 	<groupId>it.unisannio.ingsw24</groupId>
-=======
-	<groupId>it.unisannio.ingsw24.foodscanner.Rating</groupId>
->>>>>>> Giuseppe
+
 	<artifactId>Rating</artifactId>
 	<version>0.1</version>
 	<name>Rating</name>
@@ -23,8 +20,6 @@
 		<java.version>17</java.version>
 	</properties>
 
-<<<<<<< HEAD
-=======
 	<dependencyManagement>
 		<dependencies>
 			<dependency>
@@ -37,7 +32,7 @@
 		</dependencies>
 	</dependencyManagement>
 
->>>>>>> Giuseppe
+
 	<dependencies>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
@@ -49,15 +44,13 @@
 			<artifactId>spring-boot-starter-test</artifactId>
 			<scope>test</scope>
 		</dependency>
-<<<<<<< HEAD
-		
+
 		<dependency>
-			<groupId>it.unisannio.ingsw24</groupId>
+			<groupId>it.unisannio.ingsw24.foodscanner.Entities</groupId>
 			<artifactId>Entities</artifactId>
-			<version>1.0-SNAPSHOT</version>
+			<version>0.1</version>
 		</dependency>
-	</dependencies>
-=======
+
 
 		<dependency>
 			<groupId>org.mongodb</groupId>
@@ -72,7 +65,6 @@
         </dependency>
 
     </dependencies>
->>>>>>> Giuseppe
 
 	<build>
 		<plugins>

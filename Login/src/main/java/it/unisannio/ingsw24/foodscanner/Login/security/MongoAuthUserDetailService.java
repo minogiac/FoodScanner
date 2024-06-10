@@ -31,16 +31,15 @@ UserDAOMongo ud;
         for (String authority : userNew.getRoles()) {
             grantedAuthorities.add(new SimpleGrantedAuthority(authority));
         }
-<<<<<<< HEAD
+
 //        mongoClient.close();
                 User user = new User(username, password, grantedAuthorities);
                 return user;
             }
         }
-=======
 
         User user = new User(userNew.getUsername(), userNew.getPassword(), grantedAuthorities);
         return user;
     }
 }
->>>>>>> Giuseppe
+
