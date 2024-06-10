@@ -1,5 +1,6 @@
 package it.unisannio.ingsw24.foodscanner.restaurant.presentation;
 
+import it.unisannio.ingsw24.foodscanner.Entities.Rating;
 import it.unisannio.ingsw24.foodscanner.Entities.Restaurant;
 import it.unisannio.ingsw24.foodscanner.restaurant.logic.RestaurantLogic;
 import it.unisannio.ingsw24.foodscanner.restaurant.logic.RestaurantLogicImpl;
@@ -36,5 +37,7 @@ public class RestaurantClientDAOMongo {
         System.out.println("Ristoranti non ordinati \n");
         SortByTime sortTime = new SortByTime();
         System.out.println("Ristoranti ordinati per tempo \n");
+        Rating rating = new Rating(1,4.3234234,"gg",1);
+        System.out.println(rating);
     }
 }

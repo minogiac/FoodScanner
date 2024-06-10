@@ -12,6 +12,8 @@ import it.unisannio.ingsw24.foodscanner.Entities.Restaurant;
 import org.bson.Document;
 
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -37,10 +39,13 @@ public class RatingDAOMongo implements RatingDAO{
     }
 
     private static Document ratingToDocument(Rating rating){
+        BigDecimal bd = new BigDecimal(Double.toString(rating.getRating()));
+        bd = bd.setScale(1, RoundingMode.HALF_UP);
+        double roundedRating = bd.doubleValue();
         return new Document("_id", rating.getId())
                 .append(ELEMENT_ID,rating.getId())
                 .append(ELEMENT_DELIVERY,rating.getDelivery())
-                .append(ELEMENT_RATING,rating.getRating())
+                .append(ELEMENT_RATING,roundedRating)
                 .append(ELEMENT_COUNTER_RATING,rating.getCounterRating());
     }
 
@@ -62,10 +67,14 @@ public class RatingDAOMongo implements RatingDAO{
     public String updateRating(int id, String delivery, double rating) {
         Rating oldRating= getRating(id, delivery);
         double newRating= (oldRating.getRating()*oldRating.getCounterRating()+rating)/(oldRating.getCounterRating()+1);
+        BigDecimal bd = new BigDecimal(Double.toString(newRating));
+        bd = bd.setScale(1, RoundingMode.HALF_UP);
+        newRating = bd.doubleValue();
+        int newcounter=oldRating.getCounterRating()+1;
         Document updatedDoc = new Document(ELEMENT_ID, oldRating.getId())
                 .append(ELEMENT_RATING, newRating)
                 .append(ELEMENT_DELIVERY, oldRating.getDelivery())
-                .append(ELEMENT_COUNTER_RATING, oldRating.getCounterRating());
+                .append(ELEMENT_COUNTER_RATING, newcounter);
         collection.replaceOne(Filters.eq(ELEMENT_RATING, oldRating.getRating()),updatedDoc);
         String result = "Rating updated";
         return result;

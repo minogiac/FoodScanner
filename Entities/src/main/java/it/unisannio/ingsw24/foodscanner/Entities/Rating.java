@@ -1,5 +1,8 @@
 package it.unisannio.ingsw24.foodscanner.Entities;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+
 public class Rating {
     String delivery;
     int id;
@@ -51,7 +54,7 @@ public class Rating {
         return "Rating{" +
                 "delivery='" + delivery + '\'' +
                 ", id=" + id +
-                ", rating=" + String.format("%.1f",rating) +
+                ", rating=" + rating +
                 ", counterRating=" + counterRating +
                 '}';
     }
