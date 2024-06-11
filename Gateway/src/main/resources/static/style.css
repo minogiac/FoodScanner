@@ -75,7 +75,6 @@ text-decoration: none;}
 
     .menu{
         transition:all 1s cubic-bezier(0.68, -0.55, 0.27, 1.55);
-        border: 1px solid red;
         background: white;
         font-size: 22px;
         transform: translateX(-100%);
@@ -104,6 +103,8 @@ text-decoration: none;}
     top: 90%;
     left: 50%;
     z-index: 100;
+    width: 600px;
+    height: 60px;
 }
 
 .search_button input[type="text"]{
@@ -126,12 +127,27 @@ text-decoration: none;}
     width: 30%;
 }
 
+.sort_button {
+    position: absolute;
+    top: 95%; /* posiziona il tasto appena sotto il searchButton */
+    left: 22.5%; /* allinea il tasto al lato sinistro del searchButton */
+    margin-top: 3px;
+}
+
+.sort_button select {
+    width: 200px; /* Imposta la larghezza del tasto */
+    height: 50px;
+    font-size: 1.5em; /* Imposta la dimensione del testo all'interno del tasto */
+}
+
+
 
 .hero__title {
     position: absolute;
     bottom: 50%;
     left: 50%;
     transform: translateX(-50%);
+    font-family: Impact, sans-serif;
     ;
 }
 
