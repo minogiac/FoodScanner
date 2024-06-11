@@ -3,7 +3,6 @@ package it.unisannio.ingsw24.foodscanner.registration;
 import it.unisannio.ingsw24.foodscanner.Entities.MyUser;
 import it.unisannio.ingsw24.foodscanner.Login.persistence.UserDAO;
 import it.unisannio.ingsw24.foodscanner.Login.persistence.UserDAOMongo;
-import it.unisannio.ingsw24.foodscanner.registration.presentation.RegistrationService;
 
 import java.util.ArrayList;
 

@@ -5,11 +5,11 @@ import jakarta.ws.rs.ApplicationPath;
 import org.glassfish.jersey.server.ResourceConfig;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.autoconfigure.mongo.MongoAutoConfiguration;
 
 
 @ApplicationPath("/gateway")
-//@SpringBootApplication(exclude = {MongoAutoConfiguration.class})
-@SpringBootApplication
+@SpringBootApplication(exclude = {MongoAutoConfiguration.class})
 public class GatewayApplication extends ResourceConfig {
 
     public static void main(String[] args) {

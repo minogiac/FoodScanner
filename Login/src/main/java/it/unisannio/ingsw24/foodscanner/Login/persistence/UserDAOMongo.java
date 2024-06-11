@@ -27,21 +27,13 @@ public class UserDAOMongo implements UserDAO {
         collection = database.getCollection(COLLECTION_USERS);
     }
 
-    private static MyUser userFromDocument(Document doc) {
-        ArrayList<String> roleList = new ArrayList<>();
-        List<Document> roleDocs = doc.getList(ELEMENT_ROLES, Document.class);
-        if (roleDocs != null) {
-            for (Document roleDoc : roleDocs) {
-                String role = roleDoc.getString("roles");
-                roleList.add(role);
-            }
-        }
-        return new MyUser(
-                doc.getString(ELEMENT_NAME),
-                doc.getString(ELEMENT_SURNAME),
-                doc.getString(ELEMENT_USERNAME),
-                doc.getString(ELEMENT_PASSWORD),
-                roleList);
+    private static MyUser userFromDocument(Document document) {
+        List<String> list = document.getList(ELEMENT_ROLES, String.class);
+        return new MyUser(document.getString(ELEMENT_NAME),
+                document.getString(ELEMENT_SURNAME),
+                document.getString(ELEMENT_USERNAME),
+                document.getString(ELEMENT_PASSWORD),
+                new ArrayList<>(list));
     }
 
     private static Document userToDocument(MyUser user){
@@ -91,19 +83,17 @@ public class UserDAOMongo implements UserDAO {
 
     @Override
     public MyUser getUserByUsername(String username) {
-        Document doc = collection.find(Filters.eq(ELEMENT_USERNAME, username)).first();
-        if (doc != null) {
-            List<String> rolesList = (List<String>) doc.get(ELEMENT_ROLES);
-            ArrayList<String> roles = new ArrayList<>(rolesList);
-            return new MyUser(
-                    doc.getString(ELEMENT_NAME),
-                    doc.getString(ELEMENT_SURNAME),
-                    doc.getString(ELEMENT_USERNAME),
-                    doc.getString(ELEMENT_PASSWORD),
-                    roles
-            );
+        List<MyUser> users = new ArrayList<>();
+
+        for (Document current : this.collection.find(eq(ELEMENT_USERNAME, username))) {
+            MyUser u = userFromDocument(current);
+            users.add(u);
         }
-        return null;
+        if(users.isEmpty()){
+            return null;
+        }
+        assert users.size() == 1;
+        return users.get(0);
     }
 
     @Override
