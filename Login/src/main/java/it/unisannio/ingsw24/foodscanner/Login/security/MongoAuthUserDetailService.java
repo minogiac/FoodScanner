@@ -2,6 +2,7 @@ package it.unisannio.ingsw24.foodscanner.Login.security;
 
 
 import it.unisannio.ingsw24.foodscanner.Entities.MyUser;
+import it.unisannio.ingsw24.foodscanner.Login.persistence.UserDAO;
 import it.unisannio.ingsw24.foodscanner.Login.persistence.UserDAOMongo;
 
 import org.springframework.security.core.GrantedAuthority;
@@ -18,28 +19,26 @@ import java.util.Set;
 
 @Service
 public class MongoAuthUserDetailService implements UserDetailsService {
-UserDAOMongo ud;
+UserDAO ud;
+    public MongoAuthUserDetailService() {
+        ud = new UserDAOMongo();
+    }
 
 
     @Override
     public UserDetails loadUserByUsername(String userName) throws UsernameNotFoundException {
-        System.out.println("userName = " + userName);
+        System.out.println("userName = +++" + userName);
 
         MyUser userNew =ud.getUserByUsername(userName);
-
+        //System.out.println("userNew = " + userNew);
         Set<GrantedAuthority> grantedAuthorities = new HashSet<>();
         for (String authority : userNew.getRoles()) {
             grantedAuthorities.add(new SimpleGrantedAuthority(authority));
         }
-
-//        mongoClient.close();
-                User user = new User(username, password, grantedAuthorities);
-                return user;
-            }
-        }
-
+        //System.out.println("userNew = " + userNew);
         User user = new User(userNew.getUsername(), userNew.getPassword(), grantedAuthorities);
+        //System.out.println("user = " + user);
         return user;
+
     }
 }
-

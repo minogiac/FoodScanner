@@ -6,7 +6,7 @@ import org.glassfish.jersey.server.ResourceConfig;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
-@ApplicationPath("/rest")
+@ApplicationPath("/provarest")
 @SpringBootApplication
 public class RestaurantApplication extends ResourceConfig {
 
