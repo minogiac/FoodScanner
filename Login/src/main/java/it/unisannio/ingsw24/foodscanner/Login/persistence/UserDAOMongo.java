@@ -29,7 +29,7 @@ public class UserDAOMongo implements UserDAO {
 
     private static MyUser userFromDocument(Document doc) {
         ArrayList<String> roleList = new ArrayList<>();
-        List<Document> roleDocs = (List<Document>) doc.get(ELEMENT_ROLES);
+        List<Document> roleDocs = doc.getList(ELEMENT_ROLES, Document.class);
         if (roleDocs != null) {
             for (Document roleDoc : roleDocs) {
                 String role = roleDoc.getString("roles");

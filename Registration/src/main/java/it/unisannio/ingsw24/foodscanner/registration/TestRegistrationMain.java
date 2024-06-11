@@ -12,10 +12,9 @@ public class TestRegistrationMain {
     ArrayList<String> r = new ArrayList<>();
         ArrayList<String> role = new ArrayList<>();
 
-        role.add("user");
+        role.add("USER_ROLE");
 
-        MyUser u= new MyUser("cri","mini","cr7","zzzz",role);
-
+       MyUser u= new MyUser("peppe","squalo","peppe","password",role);
        UserDAO us= new UserDAOMongo();
        us.createUser(u);
     }

@@ -7,7 +7,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 
-@ApplicationPath("gateway")
+@ApplicationPath("/gateway")
 //@SpringBootApplication(exclude = {MongoAutoConfiguration.class})
 @SpringBootApplication
 public class GatewayApplication extends ResourceConfig {
