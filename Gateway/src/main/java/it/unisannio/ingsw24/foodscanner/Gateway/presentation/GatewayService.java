@@ -15,7 +15,7 @@ import java.util.Map;
 
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
-@Path("restaurants")
+@Path("/restaurants")
 
     public class GatewayService {
     GatewayLogic logic;

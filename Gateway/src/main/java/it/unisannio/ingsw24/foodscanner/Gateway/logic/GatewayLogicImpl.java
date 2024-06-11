@@ -18,12 +18,12 @@ public class GatewayLogicImpl implements GatewayLogic{
         String loginHost = System.getenv("LOGIN_HOST");
         String loginPort = System.getenv("LOGIN_PORT");
         if (loginHost == null) {
-            loginHost = "localhost";
+            loginHost = "127.0.0.1";
         }
         if (loginPort == null) {
-            loginPort = "8083";
+            loginPort = "8084";
         }
-        loginAddress = "http://" + loginHost + ":" + loginPort + "/rest/login";
+        loginAddress = "http://" + loginHost + ":" + loginPort + "/rest/restaurants/";
         String registrationHost = System.getenv("REGISTRATION_HOST");
         String registrationPort = System.getenv("REGISTRATION_PORT");
         if (registrationHost == null) {
@@ -32,7 +32,7 @@ public class GatewayLogicImpl implements GatewayLogic{
         if (registrationPort == null) {
             registrationPort = "8082";
         }
-        registrationAddress = "http://" + registrationHost + ":" + registrationPort + "/rest/registration";
+        registrationAddress = "http://" + registrationHost + ":" + registrationPort + "/rest/registration/";
 
 
     }
@@ -40,7 +40,7 @@ public class GatewayLogicImpl implements GatewayLogic{
     @Override
     public Restaurant getRestaurant(int id) {
         try {
-            String URL = String.format(loginAddress + "/rest/restaurants/" + id);
+            String URL = String.format(loginAddress + id);
             OkHttpClient client = new OkHttpClient();
 
             Request request = new Request.Builder()
@@ -65,7 +65,7 @@ public class GatewayLogicImpl implements GatewayLogic{
     @Override
     public Map<Restaurant, Integer> getAllRestaurants() {
         try {
-            String URL = String.format(loginAddress + "/rest/restaurants/");
+            String URL = String.format(loginAddress);
             OkHttpClient client = new OkHttpClient();
 
             Request request = new Request.Builder()
@@ -90,7 +90,7 @@ public class GatewayLogicImpl implements GatewayLogic{
     @Override
     public Map<Restaurant, Integer> getRestaurantsByPosition(String position) {
         try {
-            String URL = String.format(loginAddress + "/rest/restaurants/position/" + position);
+            String URL = String.format(loginAddress + "position/" + position);
             OkHttpClient client = new OkHttpClient();
 
             Request request = new Request.Builder()
@@ -114,7 +114,7 @@ public class GatewayLogicImpl implements GatewayLogic{
     @Override
     public Map<Restaurant, Integer> getRestaurantsByItem(String position, String item) {
         try {
-            String URL = String.format(loginAddress + "/rest/restaurants/position/" + position + "/item/" + item);
+            String URL = String.format(loginAddress + "position/" + position + "/item/" + item);
             OkHttpClient client = new OkHttpClient();
 
             Request request = new Request.Builder()
@@ -139,7 +139,7 @@ public class GatewayLogicImpl implements GatewayLogic{
     @Override
     public Map<Restaurant, Integer> getRestaurantsByPositionAndPrice(String position) {
         try {
-            String URL = String.format(loginAddress + "/rest/restaurants/position/" + position + "/price");
+            String URL = String.format(loginAddress + "position/" + position + "/price");
             OkHttpClient client = new OkHttpClient();
 
             Request request = new Request.Builder()
@@ -164,7 +164,7 @@ public class GatewayLogicImpl implements GatewayLogic{
     @Override
     public Map<Restaurant, Integer> getRestaurantsByPositionAndTime(String position) {
         try {
-            String URL = String.format(loginAddress + "/rest/restaurants/position/" + position + "/time");
+            String URL = String.format(loginAddress + "position/" + position + "/time");
             OkHttpClient client = new OkHttpClient();
 
             Request request = new Request.Builder()
@@ -188,7 +188,7 @@ public class GatewayLogicImpl implements GatewayLogic{
 
     @Override
     public Map<Restaurant, Integer> getRestaurantsByItemAndTime(String position,String item) {try {
-        String URL = String.format(loginAddress + "/rest/restaurants/position/" + position + "/item/" + item + "/time");
+        String URL = String.format(loginAddress + "position/" + position + "/item/" + item + "/time");
         OkHttpClient client = new OkHttpClient();
 
         Request request = new Request.Builder()
@@ -211,7 +211,7 @@ public class GatewayLogicImpl implements GatewayLogic{
     }
 
     public Map<Restaurant, Integer> getRestaurantsByItemAndPrice(String position,String item) {try {
-        String URL = String.format(loginAddress + "/rest/restaurants/position/" + position + "/item/" + item + "/price");
+        String URL = String.format(loginAddress + "position/" + position + "/item/" + item + "/price");
         OkHttpClient client = new OkHttpClient();
 
         Request request = new Request.Builder()

@@ -30,14 +30,14 @@ UserDAO ud;
         System.out.println("userName = " + userName);
 
         MyUser userNew =ud.getUserByUsername(userName);
-        //System.out.println("userNew = " + userNew);
+        System.out.println("userNew = " + userNew);
         Set<GrantedAuthority> grantedAuthorities = new HashSet<>();
         for (String authority : userNew.getRoles()) {
             grantedAuthorities.add(new SimpleGrantedAuthority(authority));
         }
-        //System.out.println("userNew = " + userNew);
+        System.out.println("userNew = " + userNew);
         User user = new User(userNew.getUsername(), userNew.getPassword(), grantedAuthorities);
-        //System.out.println("user = " + user);
+        System.out.println("user = " + user);
         return user;
 
     }

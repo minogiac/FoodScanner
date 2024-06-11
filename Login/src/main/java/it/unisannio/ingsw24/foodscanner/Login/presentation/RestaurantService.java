@@ -12,7 +12,7 @@ import java.util.Map;
 
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
-@Path("/restaurants")
+@Path("/restaurants/")
 public class RestaurantService {
     RestaurantLogic logic;
 
@@ -21,14 +21,12 @@ public class RestaurantService {
     }
 
     @GET
-    @RolesAllowed("ROLE_USER")
     public Response getAllRestaurants(){
         Map<Restaurant,Integer> restaurants=logic.bindRestaurantTime(logic.getAllRestaurants());
         return Response.ok(restaurants).build();
     }
 
     @GET
-    @RolesAllowed("ROLE_USER")
     @Path("{id}")
     public Response getRestaurant(@PathParam("id") int id){
         Restaurant restaurant=logic.getRestaurant(id);
@@ -36,7 +34,6 @@ public class RestaurantService {
     }
 
     @GET
-    @RolesAllowed("ROLE_USER")
     @Path("position/{position}")
     public Response getRestaurantsByPosition(@PathParam("position") String position){
         Map<Restaurant,Integer> restaurants=logic.bindRestaurantTime(logic.searchRestaurantByPosition(position));
@@ -44,7 +41,6 @@ public class RestaurantService {
     }
 
     @GET
-    @RolesAllowed("ROLE_USER")
     @Path("position/{position}/item/{item}")
     public Response getRestaurantsByItem(@PathParam("position") String position,@PathParam("item") String item){
         Map<Restaurant,Integer> restaurants=logic.bindRestaurantTime(logic.searchRestaurantByItem(position,item));
@@ -52,7 +48,6 @@ public class RestaurantService {
     }
 
     @GET
-    @RolesAllowed("ROLE_USER")
     @Path("position/{position}/item/{item}/time")
     public Response getRestaurantsByItemAndTime(@PathParam("position") String position,@PathParam("item") String item){
         Map<Restaurant,Integer> restaurants=logic.sortRestaurantsByTime(logic.bindRestaurantTime(logic.searchRestaurantByItem(position,item)));
@@ -60,7 +55,6 @@ public class RestaurantService {
     }
 
     @GET
-    @RolesAllowed("ROLE_USER")
     @Path("position/{position}/time")
     public Response getRestaurantsByPositionAndTime(@PathParam("position") String position){
         Map<Restaurant,Integer> restaurants=logic.sortRestaurantsByTime(logic.bindRestaurantTime(logic.searchRestaurantByPosition(position)));
@@ -68,7 +62,6 @@ public class RestaurantService {
     }
 
     @GET
-    @RolesAllowed("ROLE_USER")
     @Path("position/{position}/price")
     public Response getRestaurantsByPositionAndPrice(@PathParam("position") String position){
         Map<Restaurant,Integer> restaurants=logic.sortRestaurantsByPrice(logic.bindRestaurantTime(logic.searchRestaurantByPosition(position)));
@@ -76,7 +69,6 @@ public class RestaurantService {
     }
 
     @GET
-    @RolesAllowed("ROLE_USER")
     @Path("position/{position}/item/{item}/price")
     public Response getRestaurantsByItemAndPrice(@PathParam("position") String position,@PathParam("item") String item){
         Map<Restaurant,Integer> restaurants=logic.sortRestaurantsByPrice(logic.bindRestaurantTime(logic.searchRestaurantByItem(position,item)));

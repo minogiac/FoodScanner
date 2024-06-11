@@ -42,11 +42,6 @@
         </dependency>
 
         <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-security</artifactId>
-        </dependency>
-
-        <dependency>
             <groupId>it.unisannio.ingsw24.foodscanner.Login</groupId>
             <artifactId>Login</artifactId>
             <version>0.1</version>
@@ -83,11 +78,13 @@
             <artifactId>okhttp</artifactId>
             <version>4.12.0</version>
         </dependency>
+
         <dependency>
             <groupId>com.google.code.gson</groupId>
             <artifactId>gson</artifactId>
             <version>2.10.1</version>
         </dependency>
+
         <dependency>
             <groupId>it.unisannio.ingsw24.foodscanner.Login</groupId>
             <artifactId>Login</artifactId>
