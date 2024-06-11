@@ -88,6 +88,12 @@
             <artifactId>gson</artifactId>
             <version>2.10.1</version>
         </dependency>
+        <dependency>
+            <groupId>it.unisannio.ingsw24.foodscanner.Login</groupId>
+            <artifactId>Login</artifactId>
+            <version>0.1</version>
+            <scope>compile</scope>
+        </dependency>
 
     </dependencies>
 
