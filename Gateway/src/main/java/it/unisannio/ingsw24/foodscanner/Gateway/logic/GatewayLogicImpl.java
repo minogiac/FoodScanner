@@ -21,7 +21,7 @@ public class GatewayLogicImpl implements GatewayLogic{
             loginHost = "127.0.0.1";
         }
         if (loginPort == null) {
-            loginPort = "8084";
+            loginPort = "8083";
         }
         loginAddress = "http://" + loginHost + ":" + loginPort + "/rest/restaurants/";
         String registrationHost = System.getenv("REGISTRATION_HOST");
@@ -30,7 +30,7 @@ public class GatewayLogicImpl implements GatewayLogic{
             registrationHost = "localhost";
         }
         if (registrationPort == null) {
-            registrationPort = "8082";
+            registrationPort = "8081";
         }
         registrationAddress = "http://" + registrationHost + ":" + registrationPort + "/rest/registration/";
 
