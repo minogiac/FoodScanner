@@ -9,7 +9,7 @@ import org.springframework.boot.autoconfigure.mongo.MongoAutoConfiguration;
 import org.springframework.boot.autoconfigure.security.servlet.SecurityAutoConfiguration;
 
 @ApplicationPath("/gateway")
-@SpringBootApplication(exclude = {MongoAutoConfiguration.class,SecurityAutoConfiguration.class})
+@SpringBootApplication(exclude = {MongoAutoConfiguration.class})
 public class GatewayApplication extends ResourceConfig {
 
     public static void main(String[] args) {

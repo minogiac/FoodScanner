@@ -1,4 +1,4 @@
-package it.unisannio.ingsw24.foodscanner.Login.security;
+package it.unisannio.ingsw24.foodscanner.Gateway.security;
 
 import jakarta.servlet.*;
 import jakarta.servlet.http.HttpServletRequest;

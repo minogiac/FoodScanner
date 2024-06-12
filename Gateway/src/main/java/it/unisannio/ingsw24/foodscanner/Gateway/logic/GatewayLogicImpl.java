@@ -1,12 +1,15 @@
 package it.unisannio.ingsw24.foodscanner.Gateway.logic;
 
+import com.google.gson.GsonBuilder;
 import it.unisannio.ingsw24.foodscanner.Entities.Restaurant;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import okhttp3.*;
 
 import java.io.IOException;
+import java.lang.reflect.Type;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -79,7 +82,12 @@ public class GatewayLogicImpl implements GatewayLogic{
             }
             Gson gson = new Gson();
             String body = response.body().string();
-            Map<Restaurant, Integer> map = gson.fromJson(body, new TypeToken<Map<Restaurant, Integer>>() {}.getType());
+            System.out.println(body);
+            GsonBuilder gsonBuilder = new GsonBuilder();
+            gsonBuilder.registerTypeAdapter(Restaurant.class, new RestaurantDeserializer());
+            Gson customGson = gsonBuilder.create();
+            Type type = new TypeToken<Map<Restaurant, Integer>>() {}.getType();
+            Map<Restaurant, Integer> map = customGson.fromJson(body, type);
             return map;
         } catch (IOException e) {
             e.printStackTrace();

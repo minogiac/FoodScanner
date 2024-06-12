@@ -1,10 +1,9 @@
-package it.unisannio.ingsw24.foodscanner.Login.security;
+package it.unisannio.ingsw24.foodscanner.Gateway.security;
 
 
 import it.unisannio.ingsw24.foodscanner.Entities.MyUser;
-import it.unisannio.ingsw24.foodscanner.Login.persistence.UserDAO;
-import it.unisannio.ingsw24.foodscanner.Login.persistence.UserDAOMongo;
-
+import it.unisannio.ingsw24.foodscanner.Gateway.persistence.UserDAO;
+import it.unisannio.ingsw24.foodscanner.Gateway.persistence.UserDAOMongo;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.User;

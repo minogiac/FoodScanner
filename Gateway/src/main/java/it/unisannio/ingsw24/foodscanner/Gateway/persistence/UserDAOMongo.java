@@ -1,4 +1,4 @@
-package it.unisannio.ingsw24.foodscanner.Login.persistence;
+package it.unisannio.ingsw24.foodscanner.Gateway.persistence;
 
 import com.mongodb.MongoWriteException;
 import com.mongodb.client.MongoClient;
@@ -8,7 +8,6 @@ import com.mongodb.client.MongoDatabase;
 import com.mongodb.client.model.Filters;
 import it.unisannio.ingsw24.foodscanner.Entities.MyUser;
 import org.bson.Document;
-import org.springframework.security.core.userdetails.User;
 
 import java.util.ArrayList;
 import java.util.List;
