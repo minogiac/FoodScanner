@@ -1,4 +1,4 @@
-package it.unisannio.ingsw24.foodscanner.Login.security;
+package it.unisannio.ingsw24.foodscanner.Gateway.security;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
 

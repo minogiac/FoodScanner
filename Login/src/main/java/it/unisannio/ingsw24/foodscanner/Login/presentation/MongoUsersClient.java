@@ -1,8 +1,8 @@
-package it.unisannio.ingsw24.foodscanner.Login.presentation;
+/*package it.unisannio.ingsw24.foodscanner.Login.presentation;
 
 import it.unisannio.ingsw24.foodscanner.Entities.MyUser;
-import it.unisannio.ingsw24.foodscanner.Login.persistence.UserDAOMongo;
-import it.unisannio.ingsw24.foodscanner.Login.security.MongoAuthUserDetailService;
+//import it.unisannio.ingsw24.foodscanner.gat.persistence.UserDAOMongo;
+//import it.unisannio.ingsw24.foodscanner.Login.security.MongoAuthUserDetailService;
 
 import java.util.List;
 
@@ -23,4 +23,4 @@ public class MongoUsersClient {
 
         
     }
-}
+}*/
