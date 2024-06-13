@@ -1,8 +1,8 @@
 package it.unisannio.ingsw24.foodscanner.registration;
 
 import it.unisannio.ingsw24.foodscanner.Entities.MyUser;
-import it.unisannio.ingsw24.foodscanner.Login.persistence.UserDAO;
-import it.unisannio.ingsw24.foodscanner.Login.persistence.UserDAOMongo;
+import it.unisannio.ingsw24.foodscanner.registration.persistence.UserDAO;
+import it.unisannio.ingsw24.foodscanner.registration.persistence.UserDAOMongo;
 
 import java.util.ArrayList;
 
@@ -13,7 +13,7 @@ public class TestRegistrationMain {
 
         role.add("USER_ROLE");
 
-       MyUser u= new MyUser("peppe","squalo","peppe","password",role);
+       MyUser u= new MyUser("antonio","cecca","cecca","passcecca",role);
        UserDAO us= new UserDAOMongo();
        us.createUser(u);
     }
