@@ -13,7 +13,7 @@ public class TestRegistrationMain {
 
         role.add("USER_ROLE");
 
-       MyUser u= new MyUser("antonio","cecca","cecca","passcecca",role);
+       MyUser u= new MyUser("francesco","cecca","fidaje","passcecca",role);
        UserDAO us= new UserDAOMongo();
        us.createUser(u);
     }
