@@ -1,0 +1,53 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f0f0;
+}
+
+h3 {
+    color: #333;
+    text-align: center;
+    margin-top: 50px;
+}
+
+#user_creation {
+    width: 300px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 5px;
+    box-shadow: 0px 0px 10px 0px rgba(0,0,0,0.1);
+}
+
+#user_creation h4 {
+    margin-bottom: 20px;
+    color: #666;
+}
+
+#user_creation input[type="text"], #user_creation input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+#user_creation input[type="submit"] {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    color: #fff;
+    background-color: #007BFF;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#user_creation input[type="submit"]:hover {
+    background-color: #0056b3;
+}
+
+#userCreated {
+    margin-top: 20px;
+    color: green;
+}

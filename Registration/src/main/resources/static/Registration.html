@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <script type ="application/javascript" src="RegistrationJS.js"> </script>
+</head>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" type="text/css" href="registration.css">
+    <script type ="application/javascript" src="RegistrationJS.js"> </script>
+</head>
+
+<body>
+
+<h3> Registration: </h3>
+
+<div id="user_creation">
+    <h4>Insert the data of the account you wish to create:
+        <br>Name:
+        <input id="uname" type="text" name="uname" value=""> </input>
+        <br>Surname:
+        <input id="surname" type="text" name="surname" value=""> </input>
+        <br>Username:
+        <input id="username" type="text" name="username" value=""> </input>
+        <br>Password:
+        <input id="password" type="password" name="password" value=""> </input>
+        <br>
+        <input type="submit" value="Invia" onClick="handleUserCreation(uname.value, surname.value, username.value, password.value)"> </input>
+        </h4>
+    <p id="userCreated"> </p>
+</div>
+
+</body>
+</html>

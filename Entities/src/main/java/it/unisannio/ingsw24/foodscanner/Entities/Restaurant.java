@@ -10,7 +10,6 @@ public  class Restaurant implements Comparable<Restaurant> {
     int id;
     String delivery;
 
-
     public Restaurant(String name, String position, ArrayList<Item> items,int id,String delivery) {
         this.name = name;
         this.position = position;
