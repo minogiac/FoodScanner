@@ -1,7 +1,6 @@
-package it.unisannio.ingsw24.foodscanner.Login.persistence;
+package it.unisannio.ingsw24.foodscanner.registration.persistence;
 
 import it.unisannio.ingsw24.foodscanner.Entities.MyUser;
-import org.springframework.boot.autoconfigure.security.SecurityProperties;
 
 import java.util.List;
 

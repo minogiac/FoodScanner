@@ -1,4 +1,4 @@
-package it.unisannio.ingsw24.foodscanner.Login.security;
+package it.unisannio.ingsw24.foodscanner.Gateway.security;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
