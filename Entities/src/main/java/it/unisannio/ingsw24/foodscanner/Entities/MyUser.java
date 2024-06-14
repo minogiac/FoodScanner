@@ -16,6 +16,9 @@ public class MyUser {
         this.password = password;
         this.roles = roles;
     }
+    public MyUser(){
+
+    }
 
     public String getName() {return name; }
 
