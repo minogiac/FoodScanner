@@ -266,16 +266,21 @@ public class GatewayLogicImpl implements GatewayLogic {
                 .addHeader("Authorization", "Basic YWRtaW46cGFzc3dvcmQ=")
                 .build();
 
-        Response response = client.newCall(request).execute();
+        Response response = null;
+        try {
+            response = client.newCall(request).execute();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
 
         if (response.code() != 201 ){
             return null;
         }
         String location = response.header("Location");
         String idString = location.substring(location.lastIndexOf("/") + 1);
-        return Long.valueOf(idString);
+        //return Long.valueOf(idString);
+        return null;
 
     }
     }
 
-}
