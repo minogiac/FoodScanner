@@ -209,6 +209,12 @@ button {
     padding: 0px;
 }
 
+.wide-input{
+    width: 10000px;
+}
+
+
+
 
 /* header section start */
 
@@ -260,6 +266,7 @@ span.padding5 {
 .navbar-brand {
     margin: 0px;
     float: right;
+    z-index: 0;
 }
 
 .navbar {
@@ -363,13 +370,14 @@ span.current {
 }
 
 .search_btn {
-    width: 170px;
+    width: 400px;
     float: left;
-    padding-top: 20px;
+    margin-left: 30px;
+
 }
 
 .search_btn a {
-    width: 100%;
+    width: 150%;
     float: left;
     font-size: 18px;
     color: #fefefd;
