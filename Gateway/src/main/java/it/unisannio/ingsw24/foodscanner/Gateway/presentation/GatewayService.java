@@ -1,6 +1,7 @@
 package it.unisannio.ingsw24.foodscanner.Gateway.presentation;
 
 
+import it.unisannio.ingsw24.foodscanner.Entities.Rating;
 import it.unisannio.ingsw24.foodscanner.Entities.Restaurant;
 import it.unisannio.ingsw24.foodscanner.Gateway.logic.GatewayLogic;
 import it.unisannio.ingsw24.foodscanner.Gateway.logic.GatewayLogicImpl;
@@ -15,7 +16,7 @@ import java.util.Map;
 
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
-@Path("/Restaurants")
+@Path("/restaurants")
 
     public class GatewayService {
     GatewayLogic logic;
@@ -25,7 +26,7 @@ import java.util.Map;
 
     @GET
     @RolesAllowed("ROLE_USER")
-    @Path("{id}")
+    @Path("/{id}")
     public Response getRestaurant(@PathParam("id") int id) {
         Restaurant restaurant = logic.getRestaurant(id);
         return Response.ok(restaurant).build();
@@ -85,5 +86,15 @@ import java.util.Map;
         Map<Restaurant,Integer> restaurants=logic.getRestaurantsByPositionAndPrice(position);
         return Response.ok(restaurants).build();
     }
+
+    @GET
+    @RolesAllowed("ROLE_USER")
+    @Path("rating")
+    public Response getRating(@QueryParam("id") int id, @QueryParam("delivery") String delivery) {
+        Rating rating=logic.getRating(id,delivery);
+        return Response.ok(rating).build();
+    }
+
+
 
 }

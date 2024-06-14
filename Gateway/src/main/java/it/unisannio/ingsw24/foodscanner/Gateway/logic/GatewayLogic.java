@@ -1,5 +1,6 @@
 package it.unisannio.ingsw24.foodscanner.Gateway.logic;
 
+import it.unisannio.ingsw24.foodscanner.Entities.Rating;
 import it.unisannio.ingsw24.foodscanner.Entities.Restaurant;
 
 import java.util.ArrayList;
@@ -22,5 +23,7 @@ public interface GatewayLogic {
     Map<Restaurant, Integer> getRestaurantsByPositionAndTime(String position);
 
     Map<Restaurant, Integer> getRestaurantsByItemAndPrice(String position,String item);
+
+    Rating getRating(int id, String delivery);
 
 }

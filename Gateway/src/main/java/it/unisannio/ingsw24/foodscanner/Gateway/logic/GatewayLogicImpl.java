@@ -1,12 +1,17 @@
 package it.unisannio.ingsw24.foodscanner.Gateway.logic;
 
+import com.fasterxml.jackson.databind.util.JSONPObject;
 import com.google.gson.GsonBuilder;
+import it.unisannio.ingsw24.foodscanner.Entities.Item;
 import it.unisannio.ingsw24.foodscanner.Entities.MyUser;
+import it.unisannio.ingsw24.foodscanner.Entities.Rating;
 import it.unisannio.ingsw24.foodscanner.Entities.Restaurant;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import jakarta.ws.rs.core.UriBuilder;
 import okhttp3.*;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 import java.io.IOException;
 import java.lang.reflect.Type;
@@ -18,7 +23,7 @@ import java.util.Map;
 
 public class GatewayLogicImpl implements GatewayLogic {
     private final String restaurantAddress;
-    private final String registrationAddress;
+    private final String ratingAddress;
 
     public GatewayLogicImpl() {
         String restaurantHost = System.getenv("RESTAURANT_HOST");
@@ -27,18 +32,18 @@ public class GatewayLogicImpl implements GatewayLogic {
             restaurantHost = "127.0.0.1";
         }
         if (restaurantPort == null) {
-            restaurantHost = "8083";
+            restaurantPort = "8083";
         }
         restaurantAddress = "http://" + restaurantHost + ":" + restaurantPort + "/rest/restaurants/";
-        String registrationHost = System.getenv("REGISTRATION_HOST");
-        String registrationPort = System.getenv("REGISTRATION_PORT");
-        if (registrationHost == null) {
-            registrationHost = "127.0.0.1";
+        String ratingHost = System.getenv("RATING_HOST");
+        String ratingPort = System.getenv("RATING_PORT");
+        if (ratingHost == null) {
+            ratingHost = "127.0.0.1";
         }
-        if (registrationPort == null) {
-            registrationPort = "8081";
+        if (ratingPort == null) {
+            ratingPort = "8082";
         }
-        registrationAddress = "http://" + registrationHost + ":" + registrationPort + "/rest/registration/";
+        ratingAddress = "http://" + ratingHost + ":" + ratingPort + "/rest/rating/";
 
 
     }
@@ -83,16 +88,22 @@ public class GatewayLogicImpl implements GatewayLogic {
             if (response.code() != 200) {
                 return null;
             }
-            Gson gson = new Gson();
+
             String body = response.body().string();
             System.out.println(body);
-            GsonBuilder gsonBuilder = new GsonBuilder();
-            gsonBuilder.registerTypeAdapter(Restaurant.class, new RestaurantDeserializer());
-            Gson customGson = gsonBuilder.create();
-            Type type = new TypeToken<Map<Restaurant, Integer>>() {
-            }.getType();
-            Map<Restaurant, Integer> map = customGson.fromJson(body, type);
-            return map;
+            Gson gson = new Gson();
+            Type type = new TypeToken<Map<String, Integer>>(){}.getType();
+            Map<String, Integer> stringMap = gson.fromJson(body, type);
+            //System.out.println("Stringmap=" + stringMap);
+
+            Map<Restaurant, Integer> restaurantMap = new HashMap<>();
+            for (Map.Entry<String, Integer> entry : stringMap.entrySet()) {
+                Restaurant restaurant = stringToRestaurant(entry.getKey());
+                System.out.println(restaurant);
+                restaurantMap.put(restaurant, entry.getValue());
+            }
+            //System.out.println("Mappa ristoranti" + restaurantMap);
+            return restaurantMap;
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -102,22 +113,34 @@ public class GatewayLogicImpl implements GatewayLogic {
     @Override
     public Map<Restaurant, Integer> getRestaurantsByPosition(String position) {
         try {
-            String URL = String.format(restaurantAddress + "position/" + position);
+            String URL = String.format(restaurantAddress+"position/"+position);
             OkHttpClient client = new OkHttpClient();
 
             Request request = new Request.Builder()
                     .url(URL)
+                    .addHeader("Authorization", "Basic YWRtaW46cGFzc3dvcmQ=")
                     .get()
                     .build();
             Response response = client.newCall(request).execute();
             if (response.code() != 200) {
                 return null;
             }
-            Gson gson = new Gson();
+
             String body = response.body().string();
-            Map<Restaurant, Integer> map = gson.fromJson(body, new TypeToken<Map<Restaurant, Integer>>() {
-            }.getType());
-            return map;
+            System.out.println(body);
+            Gson gson = new Gson();
+            Type type = new TypeToken<Map<String, Integer>>(){}.getType();
+            Map<String, Integer> stringMap = gson.fromJson(body, type);
+            //System.out.println("Stringmap=" + stringMap);
+
+            Map<Restaurant, Integer> restaurantMap = new HashMap<>();
+            for (Map.Entry<String, Integer> entry : stringMap.entrySet()) {
+                Restaurant restaurant = stringToRestaurant(entry.getKey());
+                System.out.println(restaurant);
+                restaurantMap.put(restaurant, entry.getValue());
+            }
+            //System.out.println("Mappa ristoranti" + restaurantMap);
+            return restaurantMap;
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -127,110 +150,190 @@ public class GatewayLogicImpl implements GatewayLogic {
     @Override
     public Map<Restaurant, Integer> getRestaurantsByItem(String position, String item) {
         try {
-            String URL = String.format(restaurantAddress + "position/" + position + "/item/" + item);
+            String URL = String.format(restaurantAddress+"position/"+position+"/item/"+item);
             OkHttpClient client = new OkHttpClient();
 
             Request request = new Request.Builder()
                     .url(URL)
+                    .addHeader("Authorization", "Basic YWRtaW46cGFzc3dvcmQ=")
                     .get()
                     .build();
             Response response = client.newCall(request).execute();
             if (response.code() != 200) {
                 return null;
             }
-            Gson gson = new Gson();
+
             String body = response.body().string();
-            Map<Restaurant, Integer> map = gson.fromJson(body, new TypeToken<Map<Restaurant, Integer>>() {
-            }.getType());
-            return map;
+            System.out.println(body);
+            Gson gson = new Gson();
+            Type type = new TypeToken<Map<String, Integer>>(){}.getType();
+            Map<String, Integer> stringMap = gson.fromJson(body, type);
+            //System.out.println("Stringmap=" + stringMap);
+
+            Map<Restaurant, Integer> restaurantMap = new HashMap<>();
+            for (Map.Entry<String, Integer> entry : stringMap.entrySet()) {
+                Restaurant restaurant = stringToRestaurant(entry.getKey());
+                System.out.println(restaurant);
+                restaurantMap.put(restaurant, entry.getValue());
+            }
+            //System.out.println("Mappa ristoranti" + restaurantMap);
+            return restaurantMap;
         } catch (IOException e) {
             e.printStackTrace();
         }
         return null;
-
     }
 
     @Override
     public Map<Restaurant, Integer> getRestaurantsByPositionAndPrice(String position) {
         try {
-            String URL = String.format(restaurantAddress + "position/" + position + "/price");
+            String URL = String.format(restaurantAddress+"position/"+position+"/price");
             OkHttpClient client = new OkHttpClient();
 
             Request request = new Request.Builder()
                     .url(URL)
+                    .addHeader("Authorization", "Basic YWRtaW46cGFzc3dvcmQ=")
                     .get()
                     .build();
             Response response = client.newCall(request).execute();
             if (response.code() != 200) {
                 return null;
             }
-            Gson gson = new Gson();
+
             String body = response.body().string();
-            Map<Restaurant, Integer> map = gson.fromJson(body, new TypeToken<Map<Restaurant, Integer>>() {
-            }.getType());
-            return map;
+            System.out.println(body);
+            Gson gson = new Gson();
+            Type type = new TypeToken<Map<String, Integer>>(){}.getType();
+            Map<String, Integer> stringMap = gson.fromJson(body, type);
+            //System.out.println("Stringmap=" + stringMap);
+
+            Map<Restaurant, Integer> restaurantMap = new HashMap<>();
+            for (Map.Entry<String, Integer> entry : stringMap.entrySet()) {
+                Restaurant restaurant = stringToRestaurant(entry.getKey());
+                System.out.println(restaurant);
+                restaurantMap.put(restaurant, entry.getValue());
+            }
+            //System.out.println("Mappa ristoranti" + restaurantMap);
+            return restaurantMap;
         } catch (IOException e) {
             e.printStackTrace();
         }
         return null;
-
     }
 
     @Override
     public Map<Restaurant, Integer> getRestaurantsByPositionAndTime(String position) {
         try {
-            String URL = String.format(restaurantAddress + "position/" + position + "/time");
+            String URL = String.format(restaurantAddress+"position/"+position+"/time");
             OkHttpClient client = new OkHttpClient();
 
             Request request = new Request.Builder()
                     .url(URL)
+                    .addHeader("Authorization", "Basic YWRtaW46cGFzc3dvcmQ=")
                     .get()
                     .build();
             Response response = client.newCall(request).execute();
             if (response.code() != 200) {
                 return null;
             }
-            Gson gson = new Gson();
+
             String body = response.body().string();
-            Map<Restaurant, Integer> map = gson.fromJson(body, new TypeToken<Map<Restaurant, Integer>>() {
-            }.getType());
-            return map;
+            System.out.println(body);
+            Gson gson = new Gson();
+            Type type = new TypeToken<Map<String, Integer>>(){}.getType();
+            Map<String, Integer> stringMap = gson.fromJson(body, type);
+            //System.out.println("Stringmap=" + stringMap);
+
+            Map<Restaurant, Integer> restaurantMap = new HashMap<>();
+            for (Map.Entry<String, Integer> entry : stringMap.entrySet()) {
+                Restaurant restaurant = stringToRestaurant(entry.getKey());
+                System.out.println(restaurant);
+                restaurantMap.put(restaurant, entry.getValue());
+            }
+            //System.out.println("Mappa ristoranti" + restaurantMap);
+            return restaurantMap;
         } catch (IOException e) {
             e.printStackTrace();
         }
         return null;
-
     }
 
     @Override
     public Map<Restaurant, Integer> getRestaurantsByItemAndTime(String position, String item) {
         try {
-            String URL = String.format(restaurantAddress + "position/" + position + "/item/" + item + "/time");
+            String URL = String.format(restaurantAddress+"position/"+position+"/item/"+item+"/time");
             OkHttpClient client = new OkHttpClient();
 
             Request request = new Request.Builder()
                     .url(URL)
+                    .addHeader("Authorization", "Basic YWRtaW46cGFzc3dvcmQ=")
                     .get()
                     .build();
             Response response = client.newCall(request).execute();
             if (response.code() != 200) {
                 return null;
             }
-            Gson gson = new Gson();
+
             String body = response.body().string();
-            Map<Restaurant, Integer> map = gson.fromJson(body, new TypeToken<Map<Restaurant, Integer>>() {
-            }.getType());
-            return map;
+            System.out.println(body);
+            Gson gson = new Gson();
+            Type type = new TypeToken<Map<String, Integer>>(){}.getType();
+            Map<String, Integer> stringMap = gson.fromJson(body, type);
+            //System.out.println("Stringmap=" + stringMap);
+
+            Map<Restaurant, Integer> restaurantMap = new HashMap<>();
+            for (Map.Entry<String, Integer> entry : stringMap.entrySet()) {
+                Restaurant restaurant = stringToRestaurant(entry.getKey());
+                System.out.println(restaurant);
+                restaurantMap.put(restaurant, entry.getValue());
+            }
+            //System.out.println("Mappa ristoranti" + restaurantMap);
+            return restaurantMap;
         } catch (IOException e) {
             e.printStackTrace();
         }
         return null;
-
     }
 
     public Map<Restaurant, Integer> getRestaurantsByItemAndPrice(String position, String item) {
         try {
-            String URL = String.format(restaurantAddress + "position/" + position + "/item/" + item + "/price");
+            String URL = String.format(restaurantAddress+"position/"+position+"/item/"+item+"/price");
+            OkHttpClient client = new OkHttpClient();
+
+            Request request = new Request.Builder()
+                    .url(URL)
+                    .addHeader("Authorization", "Basic YWRtaW46cGFzc3dvcmQ=")
+                    .get()
+                    .build();
+            Response response = client.newCall(request).execute();
+            if (response.code() != 200) {
+                return null;
+            }
+
+            String body = response.body().string();
+            System.out.println(body);
+            Gson gson = new Gson();
+            Type type = new TypeToken<Map<String, Integer>>(){}.getType();
+            Map<String, Integer> stringMap = gson.fromJson(body, type);
+            //System.out.println("Stringmap=" + stringMap);
+
+            Map<Restaurant, Integer> restaurantMap = new HashMap<>();
+            for (Map.Entry<String, Integer> entry : stringMap.entrySet()) {
+                Restaurant restaurant = stringToRestaurant(entry.getKey());
+                System.out.println(restaurant);
+                restaurantMap.put(restaurant, entry.getValue());
+            }
+            //System.out.println("Mappa ristoranti" + restaurantMap);
+            return restaurantMap;
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+    public Rating getRating(int id, String delivery) {
+        try {
+            String URL = String.format(ratingAddress + "?id=" + id + "&delivery=" + delivery);
             OkHttpClient client = new OkHttpClient();
 
             Request request = new Request.Builder()
@@ -243,39 +346,60 @@ public class GatewayLogicImpl implements GatewayLogic {
             }
             Gson gson = new Gson();
             String body = response.body().string();
-            Map<Restaurant, Integer> map = gson.fromJson(body, new TypeToken<Map<Restaurant, Integer>>() {
-            }.getType());
-            return map;
+            Rating rating = gson.fromJson(body, Rating.class);
+            return rating;
         } catch (IOException e) {
             e.printStackTrace();
         }
         return null;
 
+
     }
-
-    public jakarta.ws.rs.core.Response createUser(MyUser user) {
-        OkHttpClient client = new OkHttpClient();
-
-        MediaType mediaType = MediaType.parse("application/json");
-        Gson gson = new Gson();
-        RequestBody body = RequestBody.create(mediaType, gson.toJson(user));
-        Request request = new Request.Builder()
-                .url("http://localhost:8081/registration/user")
-                .put(body)
-                .addHeader("Content-Type", "application/json")
-                .addHeader("Authorization", "Basic YWRtaW46cGFzc3dvcmQ=")
-                .build();
-
-        Response response = client.newCall(request).execute();
-
-        if (response.code() != 201 ){
-            return null;
+    private Restaurant stringToRestaurant(String restaurantString) {
+        // Split the string into parts
+        String[] parts = restaurantString.split(", ");
+        for (String s : parts) {
+            System.out.println(s);
         }
-        String location = response.header("Location");
-        String idString = location.substring(location.lastIndexOf("/") + 1);
-        return Long.valueOf(idString);
+
+        // Extract the restaurant data from the parts
+        String name = parts[0].split("=")[1];
+        //System.out.println(name);
+        String position = parts[1].split("=")[1];
+        //System.out.println(position);
+        int id = Integer.parseInt(parts[2].split("=")[1]);
+        //System.out.println(id);
+        String delivery = parts[3].split("=")[1].replace("]", "");
+        delivery=delivery.split(" ")[0];
+        //System.out.println("Delivery" + delivery);
+
+        // Extract the items string
+        String itemsString = restaurantString.split("Items:\\[")[1].split("\\]")[0];
+        //System.out.println("ItemString=" + itemsString);
+
+        // Split the items string into individual item strings
+        String[] itemStrings = itemsString.split(", ");
+        for(String s: itemStrings){
+            System.out.println(s);
+        }
+
+        // Create a list to hold the items
+        ArrayList<Item> items = new ArrayList<>();
+
+        // For each item string, create a new Item object and add it to the list
+        for (String itemString : itemStrings) {
+            int lastSpaceIndex = itemString.lastIndexOf(" ");
+            String itemName = itemString.substring(0, lastSpaceIndex);
+            double itemPrice = Double.parseDouble(itemString.substring(lastSpaceIndex + 1));
+            items.add(new Item(itemName, itemPrice));
+        }
+
+
+        // Create a new Restaurant object with the extracted data
+        Restaurant res= new Restaurant(name, position, items, id, delivery);
+        //System.out.println(res.getItems());
+        return res;
+    }
+
 
     }
-    }
-
-}
