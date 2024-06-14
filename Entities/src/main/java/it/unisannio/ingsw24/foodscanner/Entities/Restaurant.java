@@ -6,14 +6,14 @@ import java.util.Objects;
 public  class Restaurant implements Comparable<Restaurant> {
     String name;
     String position;
-    ArrayList<Item> items;
+    ArrayList<Item> itemList;
     int id;
     String delivery;
 
     public Restaurant(String name, String position, ArrayList<Item> items,int id,String delivery) {
         this.name = name;
         this.position = position;
-        this.items = items;
+        this.itemList = items;
         this.id = id;
         this.delivery = delivery;
     }
@@ -45,11 +45,11 @@ public  class Restaurant implements Comparable<Restaurant> {
     }
 
     public ArrayList<Item> getItems() {
-        return items;
+        return itemList;
     }
 
     public void setItems(ArrayList<Item> items) {
-        this.items = items;
+        this.itemList = items;
     }
 
     public int getId() {
@@ -74,9 +74,16 @@ public  class Restaurant implements Comparable<Restaurant> {
     }
 
     public String toString(){
-        return "Restaurant [name=" + name + ", position=" + position + ", id=" + id + ", delivery=" + delivery + "]  Items:" + this.items;
+        StringBuilder itemsString = new StringBuilder();
+        for (Item item : this.itemList) {
+            itemsString.append(item.toString()).append(", ");
+        }
+        // Remove the last comma and space
+        if (itemsString.length() > 0) {
+            itemsString.setLength(itemsString.length() - 2);
+        }
+        return "Restaurant [name=" + name + ", position=" + position + ", id=" + id + ", delivery=" + delivery + "]  Items:[" + itemsString + "]";
     }
-
     @Override
     public int compareTo(Restaurant o) {
         return this.hashCode() - o.hashCode();

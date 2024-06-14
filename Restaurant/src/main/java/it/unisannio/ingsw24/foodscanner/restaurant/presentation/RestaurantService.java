@@ -24,7 +24,6 @@ public class RestaurantService {
 
     @GET
     public Response getAllRestaurants(){
-        System.out.println("SONO ENTRATO \n \n \n");
         Map<Restaurant,Integer> restaurants=logic.bindRestaurantTime(logic.getAllRestaurants());
         return Response.ok(restaurants).build();
     }
