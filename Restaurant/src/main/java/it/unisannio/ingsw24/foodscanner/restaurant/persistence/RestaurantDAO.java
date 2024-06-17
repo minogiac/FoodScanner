@@ -8,8 +8,10 @@ import it.unisannio.ingsw24.foodscanner.Entities.Item;
 import it.unisannio.ingsw24.foodscanner.Entities.Restaurant;
 
 public interface RestaurantDAO {
-    String DATABASE_NAME = "Alfonsino";
-    String COLLECTION_USERS = "AlfonsinoRestaurants";
+    String DATABASE_NAME1 = "Alfonsino";
+    String COLLECTION_USERS1 = "AlfonsinoRestaurants";
+    String DATABASE_NAME2 = "Consegnam";
+    String COLLECTION_USERS2 = "ConsegnamRestaurants";
     String ELEMENT_NAME = "name";
     String ELEMENT_ID = "id";
     String ELEMENT_POSITION = "position";
@@ -23,6 +25,4 @@ public interface RestaurantDAO {
     ArrayList<Restaurant> getAllRestaurants();
 
     boolean closeConnection();
-
-    ArrayList<Restaurant> searchRestaurantsByPosition(String position);
 }

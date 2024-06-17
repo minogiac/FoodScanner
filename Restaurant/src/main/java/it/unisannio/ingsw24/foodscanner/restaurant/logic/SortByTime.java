@@ -4,7 +4,7 @@ import it.unisannio.ingsw24.foodscanner.Entities.Restaurant;
 
 import java.util.*;
 
-public class SortByTime implements RestaurantSorter {
+public class SortByTime implements RestaurantSorterByTime {
 
     @Override
     public Map<Restaurant, Integer> sort(Map<Restaurant, Integer> rests) {

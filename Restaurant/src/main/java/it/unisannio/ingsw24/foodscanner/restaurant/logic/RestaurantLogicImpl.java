@@ -13,12 +13,14 @@ import java.util.Random;
 public class RestaurantLogicImpl implements RestaurantLogic {
 
     RestaurantDAO restaurantDAO;
-    RestaurantSorter sorter;
+    RestaurantSorterByTime sorterTime;
+    RestaurantSorterByPrice sorterPrice;
 
 
     public RestaurantLogicImpl() {
         restaurantDAO = new RestaurantDAOMongo();
-        sorter = new SortByTime();
+        sorterTime = new SortByTime();
+        sorterPrice = new SortByPrice();
     }
 
     @Override
@@ -33,7 +35,13 @@ public class RestaurantLogicImpl implements RestaurantLogic {
 
     @Override
     public ArrayList<Restaurant> searchRestaurantByPosition(String position) {
-        return restaurantDAO.searchRestaurantsByPosition(position);
+        ArrayList<Restaurant> restaurants = restaurantDAO.getAllRestaurants();
+        ArrayList<Restaurant> filteredRestaurants = new ArrayList<>();
+        for (Restaurant restaurant : restaurants) {
+            if(restaurant.getPosition().toLowerCase().contains(position.toLowerCase()))
+                filteredRestaurants.add(restaurant);
+        }
+        return filteredRestaurants;
     }
 
     @Override
@@ -50,14 +58,14 @@ public class RestaurantLogicImpl implements RestaurantLogic {
         }
 
     @Override
-    public Map<Restaurant, Integer> sortRestaurantsByPrice(Map<Restaurant, Integer> rests) {
-        return null;
+    public Map<Restaurant, Integer> sortRestaurantsByPrice(Map<Restaurant, Integer> rests,String item) {
+        return sorterPrice.sort(rests,item);
     }
 
     @Override
     public Map<Restaurant, Integer> bindRestaurantTime(ArrayList<Restaurant> restaurants) {
         TreeMap<Restaurant, Integer> map = new TreeMap<>();
-        int min=4, max=18;
+        int min=4, max=15;
         Random random = new Random();
         for (Restaurant restaurant : restaurants)
             map.put(restaurant, (random.nextInt(max - min) + min)*5);
@@ -66,7 +74,7 @@ public class RestaurantLogicImpl implements RestaurantLogic {
 
     @Override
     public Map<Restaurant, Integer> sortRestaurantsByTime(Map<Restaurant, Integer> rests) {
-        return sorter.sort(rests);
+        return sorterTime.sort(rests);
     }
 
 

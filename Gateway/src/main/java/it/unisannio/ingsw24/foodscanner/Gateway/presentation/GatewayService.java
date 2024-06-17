@@ -81,14 +81,6 @@ import java.util.Map;
 
     @GET
     @RolesAllowed("ROLE_USER")
-    @Path("position/{position}/price")
-    public Response getRestaurantsByPositionAndPrice(@PathParam("position") String position){
-        Map<Restaurant,Integer> restaurants=logic.getRestaurantsByPositionAndPrice(position);
-        return Response.ok(restaurants).build();
-    }
-
-    @GET
-    @RolesAllowed("ROLE_USER")
     @Path("rating")
     public Response getRating(@QueryParam("id") int id, @QueryParam("delivery") String delivery) {
         Rating rating=logic.getRating(id,delivery);

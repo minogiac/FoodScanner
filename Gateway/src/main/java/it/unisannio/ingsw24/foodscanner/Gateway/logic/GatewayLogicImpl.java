@@ -8,6 +8,10 @@ import it.unisannio.ingsw24.foodscanner.Entities.Rating;
 import it.unisannio.ingsw24.foodscanner.Entities.Restaurant;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
+import it.unisannio.ingsw24.foodscanner.restaurant.logic.RestaurantSorterByPrice;
+import it.unisannio.ingsw24.foodscanner.restaurant.logic.RestaurantSorterByTime;
+import it.unisannio.ingsw24.foodscanner.restaurant.logic.SortByPrice;
+import it.unisannio.ingsw24.foodscanner.restaurant.logic.SortByTime;
 import jakarta.ws.rs.core.UriBuilder;
 import okhttp3.*;
 import org.json.JSONArray;
@@ -24,8 +28,12 @@ import java.util.Map;
 public class GatewayLogicImpl implements GatewayLogic {
     private final String restaurantAddress;
     private final String ratingAddress;
+    private RestaurantSorterByTime sorterTime;
+    private RestaurantSorterByPrice sorterPrice;
 
     public GatewayLogicImpl() {
+        sorterTime = new SortByTime();
+        sorterPrice = new SortByPrice();
         String restaurantHost = System.getenv("RESTAURANT_HOST");
         String restaurantPort = System.getenv("RESTAURANT_PORT");
         if (restaurantHost == null) {
@@ -90,7 +98,7 @@ public class GatewayLogicImpl implements GatewayLogic {
             }
 
             String body = response.body().string();
-            System.out.println(body);
+            //System.out.println(body);
             Gson gson = new Gson();
             Type type = new TypeToken<Map<String, Integer>>(){}.getType();
             Map<String, Integer> stringMap = gson.fromJson(body, type);
@@ -99,7 +107,7 @@ public class GatewayLogicImpl implements GatewayLogic {
             Map<Restaurant, Integer> restaurantMap = new HashMap<>();
             for (Map.Entry<String, Integer> entry : stringMap.entrySet()) {
                 Restaurant restaurant = stringToRestaurant(entry.getKey());
-                System.out.println(restaurant);
+                //System.out.println(restaurant);
                 restaurantMap.put(restaurant, entry.getValue());
             }
             //System.out.println("Mappa ristoranti" + restaurantMap);
@@ -127,7 +135,7 @@ public class GatewayLogicImpl implements GatewayLogic {
             }
 
             String body = response.body().string();
-            System.out.println(body);
+            //System.out.println(body);
             Gson gson = new Gson();
             Type type = new TypeToken<Map<String, Integer>>(){}.getType();
             Map<String, Integer> stringMap = gson.fromJson(body, type);
@@ -136,7 +144,7 @@ public class GatewayLogicImpl implements GatewayLogic {
             Map<Restaurant, Integer> restaurantMap = new HashMap<>();
             for (Map.Entry<String, Integer> entry : stringMap.entrySet()) {
                 Restaurant restaurant = stringToRestaurant(entry.getKey());
-                System.out.println(restaurant);
+                //System.out.println(restaurant);
                 restaurantMap.put(restaurant, entry.getValue());
             }
             //System.out.println("Mappa ristoranti" + restaurantMap);
@@ -164,7 +172,7 @@ public class GatewayLogicImpl implements GatewayLogic {
             }
 
             String body = response.body().string();
-            System.out.println(body);
+            //System.out.println(body);
             Gson gson = new Gson();
             Type type = new TypeToken<Map<String, Integer>>(){}.getType();
             Map<String, Integer> stringMap = gson.fromJson(body, type);
@@ -173,7 +181,7 @@ public class GatewayLogicImpl implements GatewayLogic {
             Map<Restaurant, Integer> restaurantMap = new HashMap<>();
             for (Map.Entry<String, Integer> entry : stringMap.entrySet()) {
                 Restaurant restaurant = stringToRestaurant(entry.getKey());
-                System.out.println(restaurant);
+                //System.out.println(restaurant);
                 restaurantMap.put(restaurant, entry.getValue());
             }
             //System.out.println("Mappa ristoranti" + restaurantMap);
@@ -184,47 +192,11 @@ public class GatewayLogicImpl implements GatewayLogic {
         return null;
     }
 
-    @Override
-    public Map<Restaurant, Integer> getRestaurantsByPositionAndPrice(String position) {
-        try {
-            String URL = String.format(restaurantAddress+"position/"+position+"/price");
-            OkHttpClient client = new OkHttpClient();
-
-            Request request = new Request.Builder()
-                    .url(URL)
-                    .addHeader("Authorization", "Basic YWRtaW46cGFzc3dvcmQ=")
-                    .get()
-                    .build();
-            Response response = client.newCall(request).execute();
-            if (response.code() != 200) {
-                return null;
-            }
-
-            String body = response.body().string();
-            System.out.println(body);
-            Gson gson = new Gson();
-            Type type = new TypeToken<Map<String, Integer>>(){}.getType();
-            Map<String, Integer> stringMap = gson.fromJson(body, type);
-            //System.out.println("Stringmap=" + stringMap);
-
-            Map<Restaurant, Integer> restaurantMap = new HashMap<>();
-            for (Map.Entry<String, Integer> entry : stringMap.entrySet()) {
-                Restaurant restaurant = stringToRestaurant(entry.getKey());
-                System.out.println(restaurant);
-                restaurantMap.put(restaurant, entry.getValue());
-            }
-            //System.out.println("Mappa ristoranti" + restaurantMap);
-            return restaurantMap;
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-        return null;
-    }
 
     @Override
     public Map<Restaurant, Integer> getRestaurantsByPositionAndTime(String position) {
         try {
-            String URL = String.format(restaurantAddress+"position/"+position+"/time");
+            String URL = String.format(restaurantAddress + "position/" + position  + "/time");
             OkHttpClient client = new OkHttpClient();
 
             Request request = new Request.Builder()
@@ -247,9 +219,10 @@ public class GatewayLogicImpl implements GatewayLogic {
             Map<Restaurant, Integer> restaurantMap = new HashMap<>();
             for (Map.Entry<String, Integer> entry : stringMap.entrySet()) {
                 Restaurant restaurant = stringToRestaurant(entry.getKey());
-                System.out.println(restaurant);
+                //System.out.println(restaurant);
                 restaurantMap.put(restaurant, entry.getValue());
             }
+            restaurantMap=sorterTime.sort(restaurantMap);
             //System.out.println("Mappa ristoranti" + restaurantMap);
             return restaurantMap;
         } catch (IOException e) {
@@ -275,7 +248,7 @@ public class GatewayLogicImpl implements GatewayLogic {
             }
 
             String body = response.body().string();
-            System.out.println(body);
+            //System.out.println(body);
             Gson gson = new Gson();
             Type type = new TypeToken<Map<String, Integer>>(){}.getType();
             Map<String, Integer> stringMap = gson.fromJson(body, type);
@@ -284,9 +257,10 @@ public class GatewayLogicImpl implements GatewayLogic {
             Map<Restaurant, Integer> restaurantMap = new HashMap<>();
             for (Map.Entry<String, Integer> entry : stringMap.entrySet()) {
                 Restaurant restaurant = stringToRestaurant(entry.getKey());
-                System.out.println(restaurant);
+                //System.out.println(restaurant);
                 restaurantMap.put(restaurant, entry.getValue());
             }
+            restaurantMap=sorterTime.sort(restaurantMap);
             //System.out.println("Mappa ristoranti" + restaurantMap);
             return restaurantMap;
         } catch (IOException e) {
@@ -311,7 +285,7 @@ public class GatewayLogicImpl implements GatewayLogic {
             }
 
             String body = response.body().string();
-            System.out.println(body);
+            //System.out.println(body);
             Gson gson = new Gson();
             Type type = new TypeToken<Map<String, Integer>>(){}.getType();
             Map<String, Integer> stringMap = gson.fromJson(body, type);
@@ -320,9 +294,10 @@ public class GatewayLogicImpl implements GatewayLogic {
             Map<Restaurant, Integer> restaurantMap = new HashMap<>();
             for (Map.Entry<String, Integer> entry : stringMap.entrySet()) {
                 Restaurant restaurant = stringToRestaurant(entry.getKey());
-                System.out.println(restaurant);
+                //System.out.println(restaurant);
                 restaurantMap.put(restaurant, entry.getValue());
             }
+            restaurantMap=sorterPrice.sort(restaurantMap,item);
             //System.out.println("Mappa ristoranti" + restaurantMap);
             return restaurantMap;
         } catch (IOException e) {
@@ -358,9 +333,9 @@ public class GatewayLogicImpl implements GatewayLogic {
     private Restaurant stringToRestaurant(String restaurantString) {
         // Split the string into parts
         String[] parts = restaurantString.split(", ");
-        for (String s : parts) {
+        /*for (String s : parts) {
             System.out.println(s);
-        }
+        }*/
 
         // Extract the restaurant data from the parts
         String name = parts[0].split("=")[1];
@@ -379,9 +354,9 @@ public class GatewayLogicImpl implements GatewayLogic {
 
         // Split the items string into individual item strings
         String[] itemStrings = itemsString.split(", ");
-        for(String s: itemStrings){
+        /*for(String s: itemStrings){
             System.out.println(s);
-        }
+        }*/
 
         // Create a list to hold the items
         ArrayList<Item> items = new ArrayList<>();
