@@ -16,7 +16,7 @@ public interface RestaurantLogic {
 
     ArrayList<Restaurant> searchRestaurantByItem(String position,String item);
 
-    Map<Restaurant, Integer> sortRestaurantsByPrice(Map<Restaurant,Integer> rests);//da implementare ancora
+    Map<Restaurant, Integer> sortRestaurantsByPrice(Map<Restaurant,Integer> rests,String item);//da implementare ancora
 
     Map<Restaurant,Integer> bindRestaurantTime(ArrayList<Restaurant> restaurants);
 

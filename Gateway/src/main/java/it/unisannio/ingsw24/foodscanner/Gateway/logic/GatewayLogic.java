@@ -16,8 +16,6 @@ public interface GatewayLogic {
 
     Map<Restaurant, Integer> getRestaurantsByItem(String position, String item);
 
-    Map<Restaurant, Integer> getRestaurantsByPositionAndPrice(String position);//da implementare ancora
-
     Map<Restaurant, Integer> getRestaurantsByItemAndTime(String position, String item);
 
     Map<Restaurant, Integer> getRestaurantsByPositionAndTime(String position);

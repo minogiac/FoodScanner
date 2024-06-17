@@ -26,7 +26,7 @@ public class RestaurantClientDAOMongo {
 
         RestaurantLogic logic = new RestaurantLogicImpl();
         // Prove per vedere filtro se funziona
-        ArrayList<Restaurant> ristorantiBN=Ristoranti.searchRestaurantsByPosition("Benevento");
+        ArrayList<Restaurant> ristorantiBN=logic.searchRestaurantByPosition("Benevento");
         System.out.println("Ristoranti di benevento");
         System.out.println(ristorantiBN);
         System.out.println("Ristoranti che vendono focaccia zucchine");
