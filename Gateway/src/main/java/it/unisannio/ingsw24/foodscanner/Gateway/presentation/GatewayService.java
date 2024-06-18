@@ -11,6 +11,8 @@ import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import org.springframework.context.annotation.Role;
 
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.util.ArrayList;
 import java.util.Map;
 
@@ -91,8 +93,13 @@ import java.util.Map;
     @RolesAllowed("ROLE_USER")
     @Path("login")
     public Response login() {
-        String token = "Bienvenue Monsieur";
-        return Response.ok(token).build();
+        try {
+            URI indexUri = new URI("http://127.0.0.1:8080/index.html");
+            return Response.seeOther(indexUri).build();
+        } catch (URISyntaxException e) {
+            e.printStackTrace();
+            return Response.status(Response.Status.INTERNAL_SERVER_ERROR).build();
+        }
     }
 
 
