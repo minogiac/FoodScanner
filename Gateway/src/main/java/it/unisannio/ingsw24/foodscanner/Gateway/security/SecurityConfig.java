@@ -42,7 +42,7 @@ public class SecurityConfig {
         /*
          * Path matching based security
          * */
-        http.authorizeHttpRequests().requestMatchers("/index.html","/static/**","/css/**","/images/**","/js/**","/html/**").permitAll()
+        http.authorizeHttpRequests().requestMatchers("/favicon.ico/**","/index.html","/static/**","/css/**","/images/**","/js/**","/html/**").permitAll()
                 .anyRequest().authenticated()
                 .and()
                 .httpBasic().authenticationEntryPoint(authenticationEntryPoint);
