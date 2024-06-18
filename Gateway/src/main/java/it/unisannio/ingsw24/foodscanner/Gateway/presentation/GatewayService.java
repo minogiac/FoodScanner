@@ -87,6 +87,13 @@ import java.util.Map;
         return Response.ok(rating).build();
     }
 
+    @GET
+    @RolesAllowed("ROLE_USER")
+    @Path("login")
+    public Response login() {
+        String token = "Benvenuto";
+        return Response.ok(token).build();
+    }
 
 
 }
