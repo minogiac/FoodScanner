@@ -1,5 +1,5 @@
 /* Stile per l'elemento <ul> */
-#RestaurantList {
+#RestaurantLista {
     list-style-type: none; /* Rimuove i punti elenco */
     padding: 0;
     margin: 0;
@@ -8,7 +8,7 @@
 }
 
 /* Stile per gli elementi <li> */
-#RestaurantList li {
+#RestaurantLista li {
     background-color: #f8f9fa; /* Colore di sfondo */
     width: 180%;
     margin: 10px 0; /* Spazio tra gli elementi */
@@ -21,8 +21,8 @@
 }
 
 /* Stile per gli elementi <li> al passaggio del mouse */
-#RestaurantList li:hover {
-    background-color: #e9ecef; /* Cambia il colore di sfondo al passaggio del mouse */
+#RestaurantLista li:hover {
+    background-color: rgb(248, 202, 89); /* Cambia il colore di sfondo al passaggio del mouse */
     cursor: pointer; /* Cambia il cursore al passaggio del mouse */
     transform: translateY(-2px); /* Leggero effetto di sollevamento */
     transition: background-color 0.3s, transform 0.3s; /* Transizione per un effetto più fluido */

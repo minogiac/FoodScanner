@@ -83,18 +83,18 @@
                            <div class="select_box_main">
                               <div class="row">
                                  <div class="col-md-4 select-outline">
-                                    <select class="mdb-select md-form md-outline colorful-select dropdown-primary">
-                                         <option value="" disabled selected>Ordina per</option>
+                                    <select id="orderSelect" class="mdb-select md-form md-outline colorful-select dropdown-primary">
+                                         <option value="0" disabled selected>Ordina per</option>
                                          <option value="1">Prezzo</option>
                                          <option value="2">Tempo</option>
-
                                       </select>
                                  </div>
 
                                  <div class="col-md-4 d-flex">
-                                    <input type="search" class="form-control wide-input" id="Posizione" placeholder="Posizione" value="">
-                                    <input type="search" class="form-control wide-input" id="Pietanze" placeholder="Pietanze" value="">
-                                    <div class="search_btn"><a href="Restaurants.html" onclick="searchRestaurants()">FoodSearch</a></div>
+                                    <input type="text" class="form-control wide-input" id="Posizione" placeholder="Posizione" value="">
+                                    <input type="text" class="form-control wide-input" id="Pietanze" placeholder="Pietanze" value="">
+                                    <input type="button" class="btn btn-primary" id="searchButton" value="Cerca">
+<!--                                    <div class="search_btn"><a  target="_blank" >FoodSearch</a></div>-->
                                  </div>
                                 </div>
                              </div>
@@ -168,6 +168,6 @@
          </div>
       </div>
 
-      <script src="html/js/RestaurantsList.js"></script>
+      <script src="html/js/indexJS.js"></script>
    </body>
 </html>
