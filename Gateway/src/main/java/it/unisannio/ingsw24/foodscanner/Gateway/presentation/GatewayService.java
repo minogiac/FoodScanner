@@ -91,7 +91,7 @@ import java.util.Map;
     @RolesAllowed("ROLE_USER")
     @Path("login")
     public Response login() {
-        String token = "Benvenuto";
+        String token = "Bienvenue Monsieur";
         return Response.ok(token).build();
     }
 
