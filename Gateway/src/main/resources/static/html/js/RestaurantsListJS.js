@@ -55,6 +55,16 @@ function searchRestaurants(PosizioneId, PietanzeId, OrderId) {
     xhttp.onload = function () {
         console.log(xhttp.responseText);
         var response = JSON.parse(xhttp.responseText);
+        console.log("Response:", response);
+
+        if (response === null || response === undefined || Object.keys(response).length === 0) {
+            var ul = document.getElementById("RestaurantLista");
+            var li = document.createElement("li");
+            console.log("Nessun ristorante trovato con questi parametri di ricerca.");
+            li.textContent = "Nessun ristorante trovato con questi parametri di ricerca.";
+            ul.appendChild(li);
+            return;
+        }
 
         var ul = document.getElementById("RestaurantLista");
         while (ul.firstChild) {
@@ -63,7 +73,7 @@ function searchRestaurants(PosizioneId, PietanzeId, OrderId) {
 
         for (var key in response) {
             var li = document.createElement("li");
-            var regex = /delivery=([^,\]]+)/;
+            var regex = /delivery:([^,.\]]+)/;
 
             // Trova la corrispondenza
             var match = key.match(regex);
@@ -92,12 +102,15 @@ function searchRestaurants(PosizioneId, PietanzeId, OrderId) {
                     var deliveryLower = deliveryString.trim().toLowerCase(); // Confronto insensibile a maiuscole/minuscole
 
                     if (deliveryLower === "consegnam") {
+                        console.log(deliveryLower)
                         console.log("Redirecting to Consegnam");
                         window.location.href = "https://consegnam.com/";
                     } else if (deliveryLower === "alfonsino") {
+                        console.log(deliveryLower)
                         console.log("Redirecting to Alfonsino");
                         window.location.href = "https://alfonsino.delivery/";
                     } else {
+                        console.log(deliveryLower)
                         console.log("Redirecting to index");
                         window.open("http://127.0.0.1:8080/index.html", "_blank");
                     }

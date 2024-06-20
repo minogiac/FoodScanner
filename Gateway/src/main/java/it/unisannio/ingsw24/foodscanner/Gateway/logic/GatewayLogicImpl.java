@@ -361,15 +361,19 @@ public class GatewayLogicImpl implements GatewayLogic {
         }*/
 
         // Extract the restaurant data from the parts
-        String name = parts[0].split("=")[1];
+        String name = parts[0].split(":")[2];
         //System.out.println(name);
-        String position = parts[1].split("=")[1];
+        String position = parts[1].split(":")[1];
         //System.out.println(position);
-        int id = Integer.parseInt(parts[2].split("=")[1]);
+        int id = Integer.parseInt(parts[2].split(":")[1]);
         //System.out.println(id);
-        String delivery = parts[3].split("=")[1].replace("]", "");
-        delivery=delivery.split(" ")[0];
+        String delivery = parts[3].split(":")[1];
+        delivery=delivery.split("\\.")[0];
+        delivery = delivery.replace(".", ".\n");
+
         //System.out.println("Delivery" + delivery);
+
+
 
         // Extract the items string
         String itemsString = restaurantString.split("Items:\\[")[1].split("\\]")[0];
@@ -377,9 +381,9 @@ public class GatewayLogicImpl implements GatewayLogic {
 
         // Split the items string into individual item strings
         String[] itemStrings = itemsString.split(", ");
-        /*for(String s: itemStrings){
+        for(String s: itemStrings){
             System.out.println(s);
-        }*/
+        }
 
         // Create a list to hold the items
         ArrayList<Item> items = new ArrayList<>();
