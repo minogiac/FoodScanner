@@ -330,6 +330,29 @@ public class GatewayLogicImpl implements GatewayLogic {
 
 
     }
+
+
+
+    @Override
+    public String belloToString(Map<Restaurant, Integer> restaurants) {
+        List<Map<String, Object>> list = new ArrayList<>();
+        for (Map.Entry<Restaurant, Integer> entry : restaurants.entrySet()) {
+            String restaurantString = entry.getKey().toString();
+            String restaurantName = restaurantString.split(",")[0].split("=")[1]; // Estrae il nome del ristorante
+            String deliveryName = restaurantString.split(",")[3].split("=")[1]; // Estrae il nome del delivery
+            String items = restaurantString.split("Items:\\[")[1].split("\\]")[0]; // Estrae gli items
+
+            Map<String, Object> map = new HashMap<>();
+            map.put("Ristorante", restaurantName);
+            map.put("Delivery", deliveryName);
+            map.put("Prodotti disponibili", items);
+            map.put("Tempo stimato", entry.getValue());
+
+            list.add(map);
+        }
+        return new Gson().toJson(list);
+    }
+
     private Restaurant stringToRestaurant(String restaurantString) {
         // Split the string into parts
         String[] parts = restaurantString.split(", ");

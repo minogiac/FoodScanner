@@ -36,6 +36,15 @@ import java.util.Map;
 
     @GET
     @RolesAllowed("ROLE_USER")
+    @Path("beautiful")
+    public Response getBeautifulRestaurants() {
+        Map<Restaurant, Integer> restaurants = logic.getAllRestaurants();
+        String belli = logic.belloToString(restaurants);
+        return Response.ok(belli).build();
+    }
+
+    @GET
+    @RolesAllowed("ROLE_USER")
     public Response getAllRestaurants() {
         Map<Restaurant, Integer> restaurants = logic.getAllRestaurants();
         return Response.ok(restaurants).build();

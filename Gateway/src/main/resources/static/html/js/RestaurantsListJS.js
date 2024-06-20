@@ -12,8 +12,12 @@ function searchRestaurants(PosizioneId, PietanzeId, OrderId) {
     var url = "";
 
     if (PosizioneId === "" && PietanzeId === "" && OrderId === "0") {
-        url = "http://127.0.0.1:8080/gateway/restaurants";
-    } else if (PosizioneId !== "" && PietanzeId === "" && OrderId === "0") {
+        url = "http://127.0.0.1:8080/gateway/restaurants/";
+    }
+    else if (PosizioneId === "1" && PietanzeId === "" && OrderId === "0") {
+        url = "http://127.0.0.1:8080/gateway/restaurants/beautiful/";
+    }
+    else if (PosizioneId !== "" && PietanzeId === "" && OrderId === "0") {
         url = "http://127.0.0.1:8080/gateway/restaurants/position/" + PosizioneId;
     } else if (PosizioneId !== "" && PietanzeId !== "" && OrderId === "0") {
         url = "http://127.0.0.1:8080/gateway/restaurants/position/" + PosizioneId + "/item/" + PietanzeId;
@@ -49,6 +53,7 @@ function searchRestaurants(PosizioneId, PietanzeId, OrderId) {
     xhttp.send();
 
     xhttp.onload = function () {
+        console.log(xhttp.responseText);
         var response = JSON.parse(xhttp.responseText);
 
         var ul = document.getElementById("RestaurantLista");

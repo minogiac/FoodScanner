@@ -24,4 +24,6 @@ public interface GatewayLogic {
 
     Rating getRating(int id, String delivery);
 
+    String belloToString(Map<Restaurant, Integer> restaurants);
+
 }
