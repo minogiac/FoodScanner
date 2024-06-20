@@ -142,6 +142,7 @@ a,
 img {
     max-width: 100%;
     height: auto;
+    margin-top: 5px;
 }
 
  :focus {
@@ -228,7 +229,8 @@ button {
 .header_bg{
     width: 100%;
     float: left;
-    background: #efefef !important;
+    background-image: url(../images/banner-bg.png);
+
 }
 
 .bg-light {
@@ -320,7 +322,7 @@ span.padding5 {
 .banner_section {
     width: 100%;
     float: left;
-    padding: 90px 0px 0px 0px;
+    padding: 0px 0px 0px 0px;
 }
 
 .banner_taital {

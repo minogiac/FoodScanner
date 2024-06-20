@@ -5,71 +5,88 @@ function loadBody() {
     localStorage.removeItem("Posizione");
     localStorage.removeItem("Pietanze");
     localStorage.removeItem("Order");
-    searchRestaurants(PosizioneId, PietanzeId, OrderId);
-}
+    searchRestaurants(PosizioneId,PietanzeId,OrderId);}
 
-function searchRestaurants(PosizioneId, PietanzeId, OrderId) {
-    var url = "";
 
-    if (PosizioneId === "" && PietanzeId === "" && OrderId === "0") {
-        url = "http://127.0.0.1:8080/gateway/restaurants";
-    } else if (PosizioneId !== "" && PietanzeId === "" && OrderId === "0") {
-        url = "http://127.0.0.1:8080/gateway/restaurants/position/" + PosizioneId;
-    } else if (PosizioneId !== "" && PietanzeId !== "" && OrderId === "0") {
-        url = "http://127.0.0.1:8080/gateway/restaurants/position/" + PosizioneId + "/item/" + PietanzeId;
-    } else if (PosizioneId !== "" && PietanzeId !== "" && OrderId === "2") {
-        url = "http://127.0.0.1:8080/gateway/restaurants/position/" + PosizioneId + "/item/" + PietanzeId + "/time";
-    } else if (PosizioneId !== "" && PietanzeId !== "" && OrderId === "1") {
-        url = "http://127.0.0.1:8080/gateway/restaurants/position/" + PosizioneId + "/item/" + PietanzeId + "/price";
-    } else if (PosizioneId !== "" && PietanzeId === "" && OrderId === "2") {
-        url = "http://127.0.0.1:8080/gateway/restaurants/position/" + PosizioneId + "/time";
-    } else if (PosizioneId !== "" && PietanzeId === "" && OrderId === "1") {
-        var messageDiv = document.createElement("div");
-        messageDiv.textContent = "Non è possibile fare una ricerca per prezzo se non si inserisce nessun item";
-        document.body.appendChild(messageDiv);
-        return;
-    }
-
-    var xhttp = new XMLHttpRequest();
-    xhttp.open("GET", url, true);
-    xhttp.send();
-
-    xhttp.onload = function () {
-        var response = JSON.parse(xhttp.responseText);
-
-        var ul = document.getElementById("RestaurantLista");
-        while (ul.firstChild) {
-            ul.removeChild(ul.firstChild);
+    function searchRestaurants(PosizioneId, PietanzeId,OrderId) {
+        if (PosizioneId === "" && PietanzeId === "" && OrderId === "0") {
+            var url = "http://127.0.0.1:8080/gateway/restaurants";
+        } else if (PosizioneId !== "" && PietanzeId === "" && OrderId === "0") {
+            var url = "http://127.0.0.1:8080/gateway/restaurants/position/" + PosizioneId;
+        } else if (PosizioneId !== "" && PietanzeId !== "" && OrderId === "0") {
+            var url = "http://127.0.0.1:8080/gateway/restaurants/position/" + PosizioneId + "/item/" + PietanzeId;
+        } else if (PosizioneId !== "" && PietanzeId !== "" && OrderId === "2") {
+            var url = "http://127.0.0.1:8080/gateway/restaurants/position/" + PosizioneId + "/item/" + PietanzeId + "/time";
+        } else if (PosizioneId !== "" && PietanzeId !== "" && OrderId === "1") {
+            var url = "http://127.0.0.1:8080/gateway/restaurants/position/" + PosizioneId + "/item/" + PietanzeId + "/price";
+        } else if (PosizioneId !== "" && PietanzeId === "" && OrderId === "2") {
+            var url = "http://127.0.0.1:8080/gateway/restaurants/position/" + PosizioneId + "/time";
+        } else if (PosizioneId !== "" && PietanzeId === "" && OrderId === "1") {
+            var ul = document.getElementById("RestaurantLista");
+            var li = document.createElement("li");
+            li.textContent = "Non è possibile fare una ricerca per prezzo se non si inserisce nessun item da cercare";
+            ul.appendChild(li);
+            return;
+        } else if (PosizioneId === "" && OrderId === "2") {
+            var ul = document.getElementById("RestaurantLista");
+            var li = document.createElement("li");
+            li.textContent = "Non è possibile ordinare i ristoranti per tempo di consegna se non si inserisce nessuna posizione";
+            ul.appendChild(li);
+            return;
+        } else if (PosizioneId === "" && (OrderId === "1")) {
+            var ul = document.getElementById("RestaurantLista");
+            var li = document.createElement("li");
+            li.textContent = "Non è possibile ordinare per prezzo se non si inserisce nessuna posizione in cui cercare i ristoranti";
+            ul.appendChild(li);
+            return;
         }
 
-        for (var key in response) {
-            var li = document.createElement("li");
-            var regex = /delivery=([^,\]]+)/;
+        var xhttp = new XMLHttpRequest();
+        xhttp.open("GET", url, true);
+        xhttp.send();
 
-            // Trova la corrispondenza
-            var match = key.match(regex);
+        xhttp.onload = function () {
+            var response = JSON.parse(xhttp.responseText);
 
-            // Controlla se è stata trovata una corrispondenza e cattura il risultato
-            var deliveryString = match ? match[1] : "";
 
-            li.textContent = key + ": " + response[key] + " minuti";
-            ul.appendChild(li);
 
-            // Usare una chiusura per catturare il valore corretto di deliveryString
-            (function(deliveryString) {
-                li.onclick = function () {
-                    if (deliveryString === "Consegnam") {
-                        console.log(deliveryString);
-                        window.location.href = "https://consegnam.com/";
-                    } else if (deliveryString === "Alfonsino") {
-                        console.log(deliveryString);
+            var ul = document.getElementById("RestaurantLista");
+            while (ul.firstChild) {
+                ul.removeChild(ul.firstChild);
+            }
+            
+
+
+            for (var key in response) {
+                var li = document.createElement("li");
+                var regex = /delivery=([^,\]]+)/
+
+                // Trova la corrispondenza
+                var match = key.match(regex);
+
+                // Controlla se è stata trovata una corrispondenza e stampa il risultato
+                if (match) {
+                    var deliveryString = match[1];
+                    console.log("Delivery string:", deliveryString);
+                } else {
+                    console.log("Nessuna corrispondenza trovata.");
+                }
+
+                li.textContent = key + ": " + response[key] + " minuti";
+                ul.appendChild(li).onclick = function () {
+                   if(deliveryString === "Consegnam"){
+                        window.location.href = "http://127.0.0.1:8080/about.html";
+                    }
+
+                   if(deliveryString === "Alfonsino"){
                         window.location.href = "https://alfonsino.delivery/";
-                    } else {
-                        console.log(deliveryString);
+
+                   }
+
+                    else {
                         window.location.href = "http://127.0.0.1:8080/index.html";
                     }
-                };
-            })(deliveryString);
+                }
+            }
         }
-    };
-}
+    }
