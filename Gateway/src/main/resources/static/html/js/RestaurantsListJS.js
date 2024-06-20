@@ -50,6 +50,16 @@ function searchRestaurants(PosizioneId, PietanzeId, OrderId) {
 
     xhttp.onload = function () {
         var response = JSON.parse(xhttp.responseText);
+        console.log("Response:", response);
+
+        if (response === null || response === undefined || Object.keys(response).length === 0) {
+            var ul = document.getElementById("RestaurantLista");
+            var li = document.createElement("li");
+            console.log("Nessun ristorante trovato con questi parametri di ricerca.");
+            li.textContent = "Nessun ristorante trovato con questi parametri di ricerca.";
+            ul.appendChild(li);
+            return;
+        }
 
         var ul = document.getElementById("RestaurantLista");
         while (ul.firstChild) {

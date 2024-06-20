@@ -31,10 +31,6 @@ import java.util.Map;
     @Path("/{id}")
     public Response getRestaurant(@PathParam("id") int id) {
         Restaurant restaurant = logic.getRestaurant(id);
-        String noRest="No restaurant found with id "+id;
-        if(restaurant==null){
-            return Response.ok(noRest).build();
-        }
         return Response.ok(restaurant).build();
     }
 
@@ -42,10 +38,6 @@ import java.util.Map;
     @RolesAllowed("ROLE_USER")
     public Response getAllRestaurants() {
         Map<Restaurant, Integer> restaurants = logic.getAllRestaurants();
-        String noRest="Non ci sono ristoranti che soddisfano i criteri di ricerca";
-        if(restaurants.isEmpty()){
-            return Response.ok(noRest).build();
-        }
         return Response.ok(restaurants).build();
     }
 
@@ -54,11 +46,6 @@ import java.util.Map;
     @Path("position/{position}")
     public Response getRestaurantsByPosition(@PathParam("position") String position){
         Map<Restaurant,Integer> restaurants=logic.getRestaurantsByPosition(position);
-        String noRest="Non ci sono ristoranti che soddisfano i criteri di ricerca";
-        if(restaurants.isEmpty()){
-            System.out.println("No restaurants found");
-            return Response.ok(noRest).build();
-        }
         return Response.ok(restaurants).build();
     }
 
