@@ -29,6 +29,7 @@
     transition: background-color 0.3s, transform 0.3s; /* Transizione per un effetto più fluido */
 }
 
+<<<<<<< HEAD
 .img{
     margin-left: 1000px; /* Aumenta questo valore per spostare l'immagine più a destra */
     width: 400px; /* Modifica questo valore per cambiare la larghezza dell'immagine */
@@ -51,4 +52,11 @@
 .navbar-collapse{
     width: 100%;
     height: 100%;
+=======
+#RestaurantLista li.blueBackground {
+    background-color: #65a4f4;
+    color: white; /* Testo bianco per migliorare la leggibilità */
+    transform: translateY(-2px); /* Leggero effetto di sollevamento */
+    transition: background-color 0.3s, transform 0.3s; /* Transizione per un effetto più fluido */
+>>>>>>> Giuseppe
 }
