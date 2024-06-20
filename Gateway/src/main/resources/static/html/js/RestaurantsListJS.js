@@ -7,7 +7,6 @@ function loadBody() {
     localStorage.removeItem("Order");
     searchRestaurants(PosizioneId,PietanzeId,OrderId);}
 
-
     function searchRestaurants(PosizioneId, PietanzeId,OrderId) {
         if (PosizioneId === "" && PietanzeId === "" && OrderId === "0") {
             var url = "http://127.0.0.1:8080/gateway/restaurants";
@@ -36,7 +35,7 @@ function loadBody() {
         } else if (PosizioneId === "" && (OrderId === "1")) {
             var ul = document.getElementById("RestaurantLista");
             var li = document.createElement("li");
-            li.textContent = "Non è possibile ordinare per prezzo se non si inserisce nessuna posizione in cui cercare i ristoranti";
+            li.textContent = "Non è possibile ordinare per prezzo se non si inserisce nessuna posizione in cui cercare i ristoranti.Premere il pulsante Home per tornare alla pagina iniziale.";
             ul.appendChild(li);
             return;
         }
@@ -47,7 +46,13 @@ function loadBody() {
 
         xhttp.onload = function () {
             var response = JSON.parse(xhttp.responseText);
-
+            if (response.length === 0) {
+                var ul = document.getElementById("RestaurantLista");
+                var li = document.createElement("li");
+                li.textContent = "Nessun ristorante trovato";
+                ul.appendChild(li);
+                return;
+            }
 
 
             var ul = document.getElementById("RestaurantLista");
@@ -75,7 +80,7 @@ function loadBody() {
                 li.textContent = key + ": " + response[key] + " minuti";
                 ul.appendChild(li).onclick = function () {
                    if(deliveryString === "Consegnam"){
-                        window.location.href = "http://127.0.0.1:8080/about.html";
+                        window.location.href = "https://consegnam.com/";
                     }
 
                    if(deliveryString === "Alfonsino"){
