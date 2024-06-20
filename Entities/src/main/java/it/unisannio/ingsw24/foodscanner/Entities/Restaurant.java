@@ -82,7 +82,7 @@ public  class Restaurant implements Comparable<Restaurant> {
         if (itemsString.length() > 0) {
             itemsString.setLength(itemsString.length() - 2);
         }
-        return "Restaurant: [name=" + name + ", position=" + position + ", id=" + id + ", delivery=" + delivery + "] Items:[" + itemsString + "]";
+        return "Restaurant: [name=" + name + ", position=" + position + ", id=" + id + ", delivery=" + delivery + "]\n Items:[" + itemsString + "]";
     }
     @Override
     public int compareTo(Restaurant o) {

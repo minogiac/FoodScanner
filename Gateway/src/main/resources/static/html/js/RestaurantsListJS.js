@@ -22,12 +22,24 @@ function loadBody() {
         } else if (PosizioneId !== "" && PietanzeId === "" && OrderId === "2") {
             var url = "http://127.0.0.1:8080/gateway/restaurants/position/" + PosizioneId + "/time";
         } else if (PosizioneId !== "" && PietanzeId === "" && OrderId === "1") {
-            var messageDiv = document.createElement("div");
-            messageDiv.textContent = "Non è possibile fare una ricerca per prezzo se non si inserisce nessun item";
-            document.body.appendChild(messageDiv);
+            var ul = document.getElementById("RestaurantLista");
+            var li = document.createElement("li");
+            li.textContent = "Non è possibile fare una ricerca per prezzo se non si inserisce nessun item da cercare";
+            ul.appendChild(li);
+            return;
+        } else if (PosizioneId === "" && OrderId === "2") {
+            var ul = document.getElementById("RestaurantLista");
+            var li = document.createElement("li");
+            li.textContent = "Non è possibile ordinare i ristoranti per tempo di consegna se non si inserisce nessuna posizione";
+            ul.appendChild(li);
+            return;
+        } else if (PosizioneId === "" && (OrderId === "1")) {
+            var ul = document.getElementById("RestaurantLista");
+            var li = document.createElement("li");
+            li.textContent = "Non è possibile ordinare per prezzo se non si inserisce nessuna posizione in cui cercare i ristoranti";
+            ul.appendChild(li);
             return;
         }
-
 
         var xhttp = new XMLHttpRequest();
         xhttp.open("GET", url, true);
