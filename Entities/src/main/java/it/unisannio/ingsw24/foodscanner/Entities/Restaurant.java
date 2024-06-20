@@ -76,16 +76,18 @@ public  class Restaurant implements Comparable<Restaurant> {
     public String toString(){
         StringBuilder itemsString = new StringBuilder();
         for (Item item : this.itemList) {
-            itemsString.append(item.toString()).append(", ");
+            itemsString.append(item.toString()).append(" ");
         }
         // Remove the last comma and space
         if (itemsString.length() > 0) {
             itemsString.setLength(itemsString.length() - 2);
         }
-        return "Restaurant: [name=" + name + ", position=" + position + ", id=" + id + ", delivery=" + delivery + "]\n Items:[" + itemsString + "]";
+    return "Restaurant: name:" + name + ", position:" + position + ", id:" + id + ", delivery:" + delivery + ". \nItems:[" + itemsString + "]";
     }
+
     @Override
     public int compareTo(Restaurant o) {
         return this.hashCode() - o.hashCode();
     }
+
 }
