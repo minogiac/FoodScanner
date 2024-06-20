@@ -68,7 +68,7 @@ function searchRestaurants(PosizioneId, PietanzeId, OrderId) {
 
         for (var key in response) {
             var li = document.createElement("li");
-            var regex = /delivery=([^,\]]+)/;
+            var regex = /delivery:([^,.\]]+)/;
 
             // Trova la corrispondenza
             var match = key.match(regex);
@@ -97,12 +97,15 @@ function searchRestaurants(PosizioneId, PietanzeId, OrderId) {
                     var deliveryLower = deliveryString.trim().toLowerCase(); // Confronto insensibile a maiuscole/minuscole
 
                     if (deliveryLower === "consegnam") {
+                        console.log(deliveryLower)
                         console.log("Redirecting to Consegnam");
                         window.location.href = "https://consegnam.com/";
                     } else if (deliveryLower === "alfonsino") {
+                        console.log(deliveryLower)
                         console.log("Redirecting to Alfonsino");
                         window.location.href = "https://alfonsino.delivery/";
                     } else {
+                        console.log(deliveryLower)
                         console.log("Redirecting to index");
                         window.open("http://127.0.0.1:8080/index.html", "_blank");
                     }
