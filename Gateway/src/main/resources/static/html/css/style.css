@@ -301,6 +301,19 @@ span.padding5 {
 
 /* header section end */
 
+#orderSelect{
+    width: 100%;
+    height: 100%;
+    color: #282827;
+}
+
+#searchButton{
+    width: 200%;
+    height: 100%;
+    color:white;
+    background-color: #e42e0c;
+    border-color: white;
+}
 
 /* banner section start */
 
