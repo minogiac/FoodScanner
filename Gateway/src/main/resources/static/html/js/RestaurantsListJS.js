@@ -69,6 +69,17 @@ function searchRestaurants(PosizioneId, PietanzeId, OrderId) {
             li.textContent = key + ": " + response[key] + " minuti";
             ul.appendChild(li);
 
+            // Aggiungi la classe blueBackground se deliveryLower è "alfonsino"
+            var deliveryLower = deliveryString.trim().toLowerCase(); // Confronto insensibile a maiuscole/minuscole
+            if (deliveryLower === "alfonsino") {
+                li.addEventListener("mouseover", function() {
+                    this.classList.add("blueBackground");
+                });
+                li.addEventListener("mouseout", function() {
+                    this.classList.remove("blueBackground");
+                });
+            }
+
             // Usare una chiusura per catturare il valore corretto di deliveryString
             (function(deliveryString) {
                 li.onclick = function () {
