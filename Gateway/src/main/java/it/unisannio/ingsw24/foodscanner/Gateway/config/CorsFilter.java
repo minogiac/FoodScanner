@@ -1,4 +1,4 @@
-package it.unisannio.ingsw24.foodscanner.Gateway.config;
+/*package it.unisannio.ingsw24.foodscanner.Gateway.config;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -23,4 +23,4 @@ public class CorsFilter extends OncePerRequestFilter {
         response.addIntHeader("Access-Control-Max-Age", 10);
         filterChain.doFilter(request, response);
     }
-}
+}*/
