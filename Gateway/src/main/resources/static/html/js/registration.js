@@ -17,7 +17,7 @@ function handleUserCreation() {
 
     var user = new User(uname, surname, username, password);
     var xhttp = new XMLHttpRequest();
-    var url = "http://127.0.0.1:8081/registration/user";
+    var url = "http://127.0.0.1:8080/gateway/user";
 
     // Invia una richiesta POST per creare l'utente
     xhttp.open("POST", url, false);
