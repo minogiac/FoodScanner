@@ -104,11 +104,11 @@ function searchRestaurants(PosizioneId, PietanzeId, OrderId) {
                     if (deliveryLower === "consegnam") {
                         console.log(deliveryLower)
                         console.log("Redirecting to Consegnam");
-                        window.location.href = "https://consegnam.com/";
+                        window.open("https://consegnam.com/", "_blank");
                     } else if (deliveryLower === "alfonsino") {
                         console.log(deliveryLower)
                         console.log("Redirecting to Alfonsino");
-                        window.location.href = "https://alfonsino.delivery/";
+                        window.open("https://alfonsino.delivery/", "_blank");
                     } else {
                         console.log(deliveryLower)
                         console.log("Redirecting to index");
