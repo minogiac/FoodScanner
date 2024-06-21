@@ -25,6 +25,11 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+
+
+        /*
+         * No authentication needed
+         * */
 //        http.httpBasic(Customizer.withDefaults());
         http.csrf(csrf -> csrf.disable());
         /*
