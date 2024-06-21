@@ -1,6 +1,7 @@
 package it.unisannio.ingsw24.foodscanner.Gateway;
 
 import it.unisannio.ingsw24.foodscanner.Gateway.presentation.GatewayService;
+import it.unisannio.ingsw24.foodscanner.Gateway.presentation.RegistrationService;
 import jakarta.ws.rs.ApplicationPath;
 import org.glassfish.jersey.server.ResourceConfig;
 import org.springframework.boot.SpringApplication;
@@ -18,5 +19,6 @@ public class GatewayApplication extends ResourceConfig {
 
     public GatewayApplication(){
         register(GatewayService.class);
+        register(RegistrationService.class);
     }
 }

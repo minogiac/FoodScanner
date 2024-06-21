@@ -1,8 +1,8 @@
-package it.unisannio.ingsw24.foodscanner.registration.presentation;
+package it.unisannio.ingsw24.foodscanner.Gateway.presentation;
 
 import it.unisannio.ingsw24.foodscanner.Entities.MyUser;
-import it.unisannio.ingsw24.foodscanner.registration.persistence.UserDAO;
-import it.unisannio.ingsw24.foodscanner.registration.persistence.UserDAOMongo;
+import it.unisannio.ingsw24.foodscanner.Gateway.persistence.UserDAO;
+import it.unisannio.ingsw24.foodscanner.Gateway.persistence.UserDAOMongo;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
@@ -10,7 +10,6 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.UriBuilder;
-import org.springframework.boot.autoconfigure.security.SecurityProperties;
 
 import java.net.URI;
 
