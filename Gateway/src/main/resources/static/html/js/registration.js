@@ -24,9 +24,22 @@ function handleUserCreation() {
     xhttp.setRequestHeader("Content-type", "application/json");
     xhttp.send(JSON.stringify(user));
 
+    if(xhttp.status === 201){
+        var response = "User created successfully";
+        document.getElementById("userCreated").innerHTML = response;
+    }else{
+        var res = "Error: Impossible to create a new account with this username";
+        document.getElementById("userCreated").innerHTML = res;
+    }
+
     document.getElementById('firstname').value = '';
     document.getElementById('lastname').value = '';
     document.getElementById('email').value = '';
     document.getElementById('password').value = '';
+
+    setTimeout(function() {
+        document.getElementById("userCreated").innerHTML = '';
+    }, 5000);
+
 }
 
