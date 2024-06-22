@@ -29,8 +29,7 @@ public class RegistrationService {
     public Response createUser(MyUser user) {
         String username = logic.createUser(user);
         if (username != null) {
-            URI uri = UriBuilder.fromPath("/users/{id}").build(username);
-            return Response.created(uri).build();
+            return Response.created(UriBuilder.fromPath("/user/" + username).build()).entity(username).build();
         } else {
             return Response.status(Response.Status.INTERNAL_SERVER_ERROR).build();
         }
